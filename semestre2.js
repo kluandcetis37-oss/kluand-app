@@ -16,10 +16,10 @@
         });
       } else {
         lista.push({
-          pregunta: `[Repaso ${vuelta + 1} · ${temaEtiqueta}] ${base.pregunta}`,
+          pregunta: `[Ejercicio ${i + 1} · ${temaEtiqueta}] ${base.pregunta}`,
           opciones: [...base.opciones],
           correcta: base.correcta,
-          porqueError: `${base.porqueError} (Refuerzo de regla: ${base.opciones[base.correcta]}).`
+          porqueError: `${base.porqueError} Respuesta correcta: ${base.opciones[base.correcta]}.`
         });
       }
     }
@@ -36,7 +36,7 @@
         num: 1,
         icono: "📍",
         titulo: "Preposiciones de lugar y existencia (There is / There are)",
-        descripcion: "Describe lugares, espacios escolares y objetos presentes usando 'there is', 'there are' y preposiciones espaciales.",
+        descripcion: "Describe espacios, objetos y lugares usando 'there is', 'there are' y preposiciones espaciales.",
         contenidos: [
           {
             id: "s2_p1_c1",
