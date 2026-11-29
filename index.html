@@ -66,7 +66,6 @@
       flex-direction: column;
     }
 
-    /* Pull to refresh banner */
     .ptr-indicator {
       text-align: center;
       font-size: 0.85rem;
@@ -80,7 +79,6 @@
       line-height: 32px;
     }
 
-    /* Barra superior exclusiva de estudio */
     .study-topbar {
       display: flex;
       justify-content: space-between;
@@ -105,7 +103,6 @@
       font-size: 0.9rem;
     }
 
-    /* Encabezado Inicio */
     .home-header {
       display: flex;
       justify-content: space-between;
@@ -254,7 +251,6 @@
       cursor: pointer;
     }
 
-    /* Gráfico de avance */
     .progress-card {
       background: linear-gradient(135deg, #7e22ce, #db2777);
       color: #ffffff;
@@ -278,7 +274,6 @@
       transition: width 0.4s ease;
     }
 
-    /* Grid de 6 Temas */
     .topics-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -317,7 +312,6 @@
     .tile-s5 { background: #f3e8ff; border: 2px solid #d8b4fe; }
     .tile-verbs { background: #ffedd5; border: 2px solid #fdba74; }
 
-    /* Barra inferior fija */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -368,14 +362,12 @@
   <nav id="bottomNav" class="bottom-nav" style="display:none;"></nav>
 
   <script>
-    // Registro Service Worker Offline
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    // Estado persistente local
     const STORAGE_KEY = 'kluand_state_v1';
     const defaultState = {
       users: [],
@@ -401,9 +393,7 @@
       return state.users.find(u => u.email === state.currentUserEmail) || null;
     }
 
-    // Sincronización con URL Hash sin red
     function navigate(route, isStudy = false) {
-      const appEl = document.getElementById('app');
       state.scrollPositions[state.route] = window.scrollY;
       state.route = route;
 
@@ -428,7 +418,6 @@
       }
     });
 
-    // Pull to refresh táctil local
     let touchStartY = 0;
     window.addEventListener('touchstart', (e) => {
       if (window.scrollY === 0) touchStartY = e.touches[0].clientY;
@@ -451,21 +440,19 @@
       touchStartY = 0;
     });
 
-    // Cálculo de progreso general (0% a 100%, 20% por semestre)
     function calculateProgress() {
       const semesters = ['s1', 's2', 's3', 's4', 's5'];
       let total = 0;
       const perSemester = {};
       semesters.forEach(s => {
         const completedPurposes = Object.values(state.progress[s] || {}).filter(Boolean).length;
-        const pct = (completedPurposes / 8) * 20; // 2.5% por propósito
+        const pct = (completedPurposes / 8) * 20;
         perSemester[s] = pct;
         total += pct;
       });
       return { total: Math.round(total * 10) / 10, perSemester };
     }
 
-    // Audio en inglés offline
     function speakEnglish(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -480,13 +467,11 @@
       const bottomNav = document.getElementById('bottomNav');
       const user = getCurrentUser();
 
-      // Protección de sesión
       const publicRoutes = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad'];
       if (!user && !publicRoutes.includes(state.route)) {
         state.route = 'inicio';
       }
 
-      // Mostrar barra inferior solo cuando hay sesión activa y fuera de inicio/auth
       if (user && !publicRoutes.includes(state.route)) {
         bottomNav.style.display = 'flex';
         bottomNav.innerHTML = `
@@ -497,7 +482,6 @@
         bottomNav.style.display = 'none';
       }
 
-      // Barra superior de 3 botones: SOLO en apartados de estudio
       const nonStudyRoutes = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad', 'temas', 'perfil'];
       const isStudyView = !nonStudyRoutes.includes(state.route);
 
@@ -514,11 +498,10 @@
         `;
       }
 
-      // VISTAS
       if (state.route === 'inicio') {
         app.innerHTML = `
           <div class="home-header">
-            <img src="./LOGO_DGETI.png" alt="Logo DGETI" />
+            <img src="./logo-dgeti.png" alt="Logo DGETI" />
             <div class="cetis-badge">CETIs 37</div>
           </div>
           <div class="card hero-center">
@@ -677,7 +660,6 @@
           </div>
         `;
       } else {
-        // Placeholder temporal mientras cargamos los módulos de Semestres y Verbs en el siguiente paso
         app.innerHTML = `
           ${topBarHtml}
           <div class="card">
