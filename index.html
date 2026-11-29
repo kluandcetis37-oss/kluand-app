@@ -387,9 +387,12 @@
 
     let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  if (window.KluandCloud && window.KluandCloud.user) {
+    window.KluandCloud.syncProgressToCloud(state.progress);
+  }
+}
 
     function getCurrentUser() {
       return state.users.find(u => u.email === state.currentUserEmail) || null;
