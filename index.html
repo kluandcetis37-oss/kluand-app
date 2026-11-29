@@ -666,12 +666,15 @@ function getCurrentUser() {
             </div>
           </div>
         `;
-      } else {
-       if (state.route === 'verbs' && typeof renderVerbsModule === 'function') {
-  app.innerHTML = `${topBarHtml}${renderVerbsModule(state.verbFilter || '')}`;
-} else {
-  app.innerHTML = `${topBarHtml}<div class="card"><h2>${state.route.toUpperCase()}</h2><p>Módulo listo para cargar contenido.</p></div>`;
-}
+     } else {
+        if (state.route === 'verbs' && typeof renderVerbsModule === 'function') {
+          app.innerHTML = `${topBarHtml}${renderVerbsModule(state.verbFilter || '')}`;
+        } else if (state.route === 'semestre-1' && window.KluandSemestre1) {
+          app.innerHTML = `${topBarHtml}${window.KluandSemestre1.renderHtml()}`;
+        } else {
+          app.innerHTML = `${topBarHtml}<div class="card"><h2>${state.route.toUpperCase()}</h2><p>Módulo listo para cargar contenido.</p></div>`;
+        }
+      }
 
     function studyBack() {
       if (state.studyIndex > 0) {
