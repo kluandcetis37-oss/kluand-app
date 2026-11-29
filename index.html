@@ -766,7 +766,13 @@
       saveState();
       navigate('inicio');
     }
-
+function onVerbSearch(val) {
+      state.verbFilter = val;
+      render();
+      const inp = document.getElementById('verbSearchInput');
+      if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+    }
+        
     render();
   </script>
 </body>
