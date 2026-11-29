@@ -1,0 +1,19 @@
+{
+  "name": "Kluand - Inglés Bachillerato DGETI",
+  "short_name": "Kluand",
+  "description": "Aplicación educativa interactiva de inglés para bachillerato DGETI - CETIs 37",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fce7f3",
+  "theme_color": "#9333ea",
+  "icons": [
+    {
+      "src": "./logo-kluand.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
