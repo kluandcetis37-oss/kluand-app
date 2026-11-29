@@ -661,15 +661,11 @@
           </div>
         `;
       } else {
-        app.innerHTML = `
-          ${topBarHtml}
-          <div class="card">
-            <h2>Módulo: ${state.route.toUpperCase()}</h2>
-            <p>Base lista y conectada a la navegación de estudio. En el siguiente paso cargaremos aquí todo el contenido interactivo, ejercicios y audios.</p>
-          </div>
-        `;
-      }
-    }
+       if (state.route === 'verbs' && typeof renderVerbsModule === 'function') {
+  app.innerHTML = `${topBarHtml}${renderVerbsModule(state.verbFilter || '')}`;
+} else {
+  app.innerHTML = `${topBarHtml}<div class="card"><h2>${state.route.toUpperCase()}</h2><p>Módulo listo para cargar contenido.</p></div>`;
+}
 
     function studyBack() {
       if (state.studyIndex > 0) {
