@@ -394,7 +394,8 @@ function saveState() {
   }
 }
 
-    function getCurrentUser() {
+function getCurrentUser() {
+      if (window.KluandCloud && window.KluandCloud.user) return window.KluandCloud.user;
       return state.users.find(u => u.email === state.currentUserEmail) || null;
     }
 
