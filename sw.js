@@ -3,8 +3,8 @@ const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './logo-kluand.jpg',
-  './LOGO_DGETI.png'
+'./logo-kluand.jpg',
+'./logo-dgeti.png'
 ];
 
 self.addEventListener('install', (event) => {
