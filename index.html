@@ -1,1 +1,794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#9333ea" />
+  <title>Kluand - Inglés Bachillerato | CETIs 37</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./logo-kluand.jpg" />
+  <style>
+    :root {
+      --bg-main: #fdf4ff;
+      --bg-card: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #9333ea;
+      --primary-light: #f3e8ff;
+      --accent: #ec4899;
+      --border: #e5e7eb;
+      --shadow: 0 8px 24px rgba(147, 51, 234, 0.12);
+    }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-main: #111827;
+        --bg-card: #1f2937;
+        --text-main: #f9fafb;
+        --text-muted: #9ca3af;
+        --primary: #c084fc;
+        --primary-light: #3b0764;
+        --accent: #f472b6;
+        --border: #374151;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      overscroll-behavior-y: contain;
+      user-select: none;
+      min-height: 100vh;
+    }
+
+    input, textarea, .selectable {
+      user-select: text;
+    }
+
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Pull to refresh banner */
+    .ptr-indicator {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--primary);
+      height: 0;
+      overflow: hidden;
+      transition: height 0.2s ease;
+    }
+    .ptr-indicator.active {
+      height: 32px;
+      line-height: 32px;
+    }
+
+    /* Barra superior exclusiva de estudio */
+    .study-topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .study-topbar button {
+      flex: 1;
+      padding: 10px 8px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    /* Encabezado Inicio */
+    .home-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .home-header img {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      background: #fff;
+      padding: 4px 8px;
+      border-radius: 12px;
+    }
+
+    .cetis-badge {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 12px 18px;
+      border-radius: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+
+    .kluand-logo {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #f472b6;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .app-title {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin: 4px 0;
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .authors {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+      margin-bottom: 10px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 1rem;
+    }
+
+    .legal-box {
+      background: var(--bg-main);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .legal-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .legal-link {
+      color: var(--primary);
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Gráfico de avance */
+    .progress-card {
+      background: linear-gradient(135deg, #7e22ce, #db2777);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      height: 18px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-bar-fill {
+      background: #fde047;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Grid de 6 Temas */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .topics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .topic-tile {
+      padding: 20px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #1f2937;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+
+    .topic-tile:active {
+      transform: scale(0.98);
+    }
+
+    .tile-s1 { background: #fce7f3; border: 2px solid #f9a8d4; }
+    .tile-s2 { background: #e0f2fe; border: 2px solid #7dd3fc; }
+    .tile-s3 { background: #dcfce7; border: 2px solid #86efac; }
+    .tile-s4 { background: #fef3c7; border: 2px solid #fcd34d; }
+    .tile-s5 { background: #f3e8ff; border: 2px solid #d8b4fe; }
+    .tile-verbs { background: #ffedd5; border: 2px solid #fdba74; }
+
+    /* Barra inferior fija */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-around;
+      z-index: 50;
+    }
+
+    .bottom-nav button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 18px;
+      border-radius: 12px;
+    }
+
+    .bottom-nav button.active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .alert-error { background: #fee2e2; color: #991b1b; }
+    .alert-success { background: #dcfce7; color: #166534; }
+  </style>
+</head>
+<body>
+  <div id="ptr" class="ptr-indicator">Actualizando vista local...</div>
+  <div id="app" class="app-shell"></div>
+  <nav id="bottomNav" class="bottom-nav" style="display:none;"></nav>
+
+  <script>
+    // Registro Service Worker Offline
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Estado persistente local
+    const STORAGE_KEY = 'kluand_state_v1';
+    const defaultState = {
+      users: [],
+      currentUserEmail: null,
+      route: 'inicio',
+      tabHistory: ['inicio'],
+      studyStack: [],
+      studyIndex: -1,
+      scrollPositions: {},
+      progress: {
+        s1: {}, s2: {}, s3: {}, s4: {}, s5: {}
+      },
+      legalReturnRoute: 'registro'
+    };
+
+    let state = Object.assign({}, defaultState, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getCurrentUser() {
+      return state.users.find(u => u.email === state.currentUserEmail) || null;
+    }
+
+    // Sincronización con URL Hash sin red
+    function navigate(route, isStudy = false) {
+      const appEl = document.getElementById('app');
+      state.scrollPositions[state.route] = window.scrollY;
+      state.route = route;
+
+      if (isStudy) {
+        state.studyStack = state.studyStack.slice(0, state.studyIndex + 1);
+        state.studyStack.push(route);
+        state.studyIndex = state.studyStack.length - 1;
+      }
+
+      window.location.hash = '#/' + route;
+      saveState();
+      render();
+      window.scrollTo(0, state.scrollPositions[route] || 0);
+    }
+
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#/', '') || 'inicio';
+      if (h !== state.route) {
+        state.route = h;
+        saveState();
+        render();
+      }
+    });
+
+    // Pull to refresh táctil local
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      if (window.scrollY === 0) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (touchStartY && e.touches[0].clientY - touchStartY > 75 && window.scrollY === 0) {
+        document.getElementById('ptr').classList.add('active');
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', () => {
+      const ptr = document.getElementById('ptr');
+      if (ptr.classList.contains('active')) {
+        setTimeout(() => {
+          ptr.classList.remove('active');
+          render();
+        }, 350);
+      }
+      touchStartY = 0;
+    });
+
+    // Cálculo de progreso general (0% a 100%, 20% por semestre)
+    function calculateProgress() {
+      const semesters = ['s1', 's2', 's3', 's4', 's5'];
+      let total = 0;
+      const perSemester = {};
+      semesters.forEach(s => {
+        const completedPurposes = Object.values(state.progress[s] || {}).filter(Boolean).length;
+        const pct = (completedPurposes / 8) * 20; // 2.5% por propósito
+        perSemester[s] = pct;
+        total += pct;
+      });
+      return { total: Math.round(total * 10) / 10, perSemester };
+    }
+
+    // Audio en inglés offline
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const bottomNav = document.getElementById('bottomNav');
+      const user = getCurrentUser();
+
+      // Protección de sesión
+      const publicRoutes = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad'];
+      if (!user && !publicRoutes.includes(state.route)) {
+        state.route = 'inicio';
+      }
+
+      // Mostrar barra inferior solo cuando hay sesión activa y fuera de inicio/auth
+      if (user && !publicRoutes.includes(state.route)) {
+        bottomNav.style.display = 'flex';
+        bottomNav.innerHTML = `
+          <button class="${state.route === 'temas' ? 'active' : ''}" onclick="navigate('temas')">📚 Temas</button>
+          <button class="${state.route === 'perfil' ? 'active' : ''}" onclick="navigate('perfil')">👤 Perfil</button>
+        `;
+      } else {
+        bottomNav.style.display = 'none';
+      }
+
+      // Barra superior de 3 botones: SOLO en apartados de estudio
+      const nonStudyRoutes = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad', 'temas', 'perfil'];
+      const isStudyView = !nonStudyRoutes.includes(state.route);
+
+      let topBarHtml = '';
+      if (isStudyView) {
+        const canBack = state.studyIndex > 0;
+        const canForward = state.studyIndex < state.studyStack.length - 1;
+        topBarHtml = `
+          <div class="study-topbar">
+            <button ${!canBack ? 'disabled' : ''} onclick="studyBack()">⬅️ Atrás</button>
+            <button onclick="navigate('temas')">📚 Temas</button>
+            <button ${!canForward ? 'disabled' : ''} onclick="studyForward()">Adelante ➡️</button>
+          </div>
+        `;
+      }
+
+      // VISTAS
+      if (state.route === 'inicio') {
+        app.innerHTML = `
+          <div class="home-header">
+            <img src="./LOGO_DGETI.png" alt="Logo DGETI" />
+            <div class="cetis-badge">CETIs 37</div>
+          </div>
+          <div class="card hero-center">
+            <img class="kluand-logo" src="./logo-kluand.jpg" alt="Logo Kluand" />
+            <h1 class="app-title">Kluand</h1>
+            <p class="authors">by Andrea Hernández and Claudia López</p>
+            ${user ? `
+              <button class="btn btn-primary" onclick="navigate('temas')">Continuar estudiando (${user.name})</button>
+            ` : `
+              <button class="btn btn-primary" onclick="navigate('login')">Iniciar sesión</button>
+              <button class="btn btn-secondary" onclick="navigate('registro')">Registrarse</button>
+            `}
+          </div>
+        `;
+      } else if (state.route === 'login') {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Iniciar sesión en Kluand</h2>
+            <div id="msg"></div>
+            <div class="form-group">
+              <label>Correo electrónico</label>
+              <input type="email" id="loginEmail" placeholder="estudiante@cetis37.edu.mx" />
+            </div>
+            <div class="form-group">
+              <label>Contraseña</label>
+              <input type="password" id="loginPass" placeholder="••••••••" />
+            </div>
+            <button class="btn btn-primary" onclick="handleLogin()">Entrar</button>
+            <button class="btn btn-secondary" onclick="navigate('recuperar')">¿Olvidaste tu contraseña?</button>
+            <button class="btn btn-secondary" onclick="navigate('inicio')">Volver al inicio</button>
+          </div>
+        `;
+      } else if (state.route === 'recuperar') {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Recuperar contraseña</h2>
+            <p style="color:var(--text-muted);font-size:0.92rem;">Ingresa tu correo registrado para generar una contraseña aleatoria de acceso inmediato.</p>
+            <div id="msg"></div>
+            <div class="form-group">
+              <label>Correo registrado</label>
+              <input type="email" id="recEmail" placeholder="tu-correo@ejemplo.com" />
+            </div>
+            <button class="btn btn-primary" onclick="handleRecover()">Generar nueva contraseña</button>
+            <button class="btn btn-secondary" onclick="navigate('login')">⬅️ Regresar a Iniciar sesión</button>
+          </div>
+        `;
+      } else if (state.route === 'registro') {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Crear cuenta</h2>
+            <div id="msg"></div>
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" id="regName" placeholder="Ej. Sofía Ramírez" />
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico</label>
+              <input type="email" id="regEmail" placeholder="correo@ejemplo.com" />
+            </div>
+            <div class="form-group">
+              <label>Contraseña</label>
+              <input type="password" id="regPass" placeholder="Mínimo 4 caracteres" />
+            </div>
+            <div class="legal-box">
+              <div class="legal-row">
+                <input type="checkbox" id="chkTerms" onchange="toggleRegBtn()" />
+                <span>Acepto los <span class="legal-link" onclick="openLegal('terminos')">Términos y condiciones</span></span>
+              </div>
+              <div class="legal-row" style="margin-bottom:0;">
+                <input type="checkbox" id="chkPrivacy" onchange="toggleRegBtn()" />
+                <span>Acepto las <span class="legal-link" onclick="openLegal('privacidad')">Políticas de privacidad</span></span>
+              </div>
+            </div>
+            <button id="btnRegSubmit" class="btn btn-primary" disabled onclick="handleRegister()">Aceptar y crear cuenta</button>
+            <button class="btn btn-secondary" onclick="navigate('inicio')">Cancelar</button>
+          </div>
+        `;
+      } else if (state.route === 'terminos') {
+        app.innerHTML = `
+          <div class="card selectable">
+            <h2>Términos y Condiciones de Uso (México)</h2>
+            <p><strong>1. Objeto:</strong> La aplicación educativa <em>Kluand</em>, desarrollada por Andrea Hernández y Claudia López para estudiantes de bachillerato (DGETI - CETIs 37), tiene fines estrictamente académicos y de apoyo al aprendizaje del idioma inglés.</p>
+            <p><strong>2. Propiedad Intelectual:</strong> Los contenidos didácticos, diseños, logotipos e identidad gráfica están protegidos conforme a la Ley Federal del Derecho de Autor en México. Queda prohibida su reproducción comercial sin autorización.</p>
+            <p><strong>3. Uso Responsable:</strong> El estudiante se compromete a utilizar la herramienta de manera honesta para su formación académica. La aplicación funciona localmente en el dispositivo del usuario.</p>
+            <button class="btn btn-primary" onclick="navigate('registro')">Entendido, volver al registro</button>
+          </div>
+        `;
+      } else if (state.route === 'privacidad') {
+        app.innerHTML = `
+          <div class="card selectable">
+            <h2>Aviso y Políticas de Privacidad (México - LFPDPPP)</h2>
+            <p><strong>1. Responsable y Finalidad:</strong> En cumplimiento con la <em>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</em> de los Estados Unidos Mexicanos, se informa que los datos recabados (nombre completo y correo electrónico) se utilizan únicamente para identificar tu perfil escolar y guardar tu progreso de aprendizaje.</p>
+            <p><strong>2. Almacenamiento Local:</strong> Toda tu información y avance se resguardan exclusivamente en el almacenamiento local de tu dispositivo para permitir el funcionamiento sin internet y no se comparten ni transfieren a terceros.</p>
+            <p><strong>3. Derechos ARCO y Eliminación:</strong> Puedes consultar o eliminar definitivamente tus datos en cualquier momento desde el apartado <em>Perfil</em> mediante la opción de eliminación de cuenta.</p>
+            <button class="btn btn-primary" onclick="navigate('registro')">Entendido, volver al registro</button>
+          </div>
+        `;
+      } else if (state.route === 'temas') {
+        const prog = calculateProgress();
+        app.innerHTML = `
+          <div class="progress-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Progreso General (5 Semestres)</strong>
+              <span style="font-size:1.4rem;font-weight:900;">${prog.total}%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width:${prog.total}%"></div>
+            </div>
+            <small>Cada semestre completado equivale al 20% del avance total (2.5% por propósito formativo).</small>
+          </div>
+
+          <div class="topics-grid">
+            <div class="topic-tile tile-s1" onclick="navigate('semestre-1', true)">
+              <span>Semestre 1 (Inglés I - To Be, or Not to Be, That Is the Question)</span>
+              <small>Avance: ${prog.perSemester.s1}% / 20%</small>
+            </div>
+            <div class="topic-tile tile-s2" onclick="navigate('semestre-2', true)">
+              <span>Semestre 2 (Inglés II - These Are a Few of My Favorite Things)</span>
+              <small>Avance: ${prog.perSemester.s2}% / 20%</small>
+            </div>
+            <div class="topic-tile tile-s3" onclick="navigate('semestre-3', true)">
+              <span>Semestre 3 (Inglés III - What We Were, We Share)</span>
+              <small>Avance: ${prog.perSemester.s3}% / 20%</small>
+            </div>
+            <div class="topic-tile tile-s4" onclick="navigate('semestre-4', true)">
+              <span>Semestre 4 (Inglés IV - Should I Stay or Should I Go?)</span>
+              <small>Avance: ${prog.perSemester.s4}% / 20%</small>
+            </div>
+            <div class="topic-tile tile-s5" onclick="navigate('semestre-5', true)">
+              <span>Semestre 5 (Inglés V - We Are the Champions)</span>
+              <small>Avance: ${prog.perSemester.s5}% / 20%</small>
+            </div>
+            <div class="topic-tile tile-verbs" onclick="navigate('verbs', true)">
+              <span>Verbs</span>
+              <small>Tabla de consulta (100 verbos comunes)</small>
+            </div>
+          </div>
+        `;
+      } else if (state.route === 'perfil') {
+        app.innerHTML = `
+          <div class="card">
+            <h2>Mi Perfil</h2>
+            <p><strong>Nombre:</strong> ${user.name}</p>
+            <p><strong>Correo:</strong> ${user.email}</p>
+            <button class="btn btn-secondary" onclick="navigate('temas')">Volver al temario</button>
+            <button class="btn btn-secondary" onclick="logout()">Cerrar sesión</button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+            <button class="btn btn-danger" onclick="showDeleteConfirm()">Eliminar cuenta</button>
+            <div id="deleteBox" style="display:none;margin-top:12px;">
+              <div class="alert alert-error">Para evitar una eliminación por error, escribe exactamente la palabra <strong>ACEPTO</strong>:</div>
+              <div class="form-group">
+                <input type="text" id="confirmDeleteInput" placeholder="Escribe ACEPTO" />
+              </div>
+              <button class="btn btn-danger" onclick="confirmDeleteAccount()">Confirmar eliminación definitiva</button>
+            </div>
+          </div>
+        `;
+      } else {
+        // Placeholder temporal mientras cargamos los módulos de Semestres y Verbs en el siguiente paso
+        app.innerHTML = `
+          ${topBarHtml}
+          <div class="card">
+            <h2>Módulo: ${state.route.toUpperCase()}</h2>
+            <p>Base lista y conectada a la navegación de estudio. En el siguiente paso cargaremos aquí todo el contenido interactivo, ejercicios y audios.</p>
+          </div>
+        `;
+      }
+    }
+
+    function studyBack() {
+      if (state.studyIndex > 0) {
+        state.studyIndex--;
+        state.route = state.studyStack[state.studyIndex];
+        window.location.hash = '#/' + state.route;
+        saveState();
+        render();
+      }
+    }
+
+    function studyForward() {
+      if (state.studyIndex < state.studyStack.length - 1) {
+        state.studyIndex++;
+        state.route = state.studyStack[state.studyIndex];
+        window.location.hash = '#/' + state.route;
+        saveState();
+        render();
+      }
+    }
+
+    function toggleRegBtn() {
+      const ok = document.getElementById('chkTerms').checked && document.getElementById('chkPrivacy').checked;
+      document.getElementById('btnRegSubmit').disabled = !ok;
+    }
+
+    function openLegal(page) {
+      navigate(page);
+    }
+
+    function handleRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      const msg = document.getElementById('msg');
+
+      if (!name || !email || pass.length < 4) {
+        msg.innerHTML = '<div class="alert alert-error">Completa todos los campos (contraseña mínimo 4 caracteres).</div>';
+        return;
+      }
+      if (state.users.some(u => u.email === email)) {
+        msg.innerHTML = '<div class="alert alert-error">Ese correo ya está registrado.</div>';
+        return;
+      }
+      state.users.push({ name, email, pass });
+      state.currentUserEmail = email;
+      saveState();
+      navigate('temas');
+    }
+
+    function handleLogin() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const msg = document.getElementById('msg');
+      const found = state.users.find(u => u.email === email && u.pass === pass);
+      if (!found) {
+        msg.innerHTML = '<div class="alert alert-error">Correo o contraseña incorrectos.</div>';
+        return;
+      }
+      state.currentUserEmail = found.email;
+      saveState();
+      navigate('temas');
+    }
+
+    function handleRecover() {
+      const email = document.getElementById('recEmail').value.trim().toLowerCase();
+      const msg = document.getElementById('msg');
+      const found = state.users.find(u => u.email === email);
+      if (!found) {
+        msg.innerHTML = '<div class="alert alert-error">No encontramos ninguna cuenta con ese correo.</div>';
+        return;
+      }
+      const randomPass = 'KL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      found.pass = randomPass;
+      saveState();
+      msg.innerHTML = `<div class="alert alert-success">Tu nueva contraseña aleatoria generada es: <strong>${randomPass}</strong>. Úsala para iniciar sesión.</div>`;
+    }
+
+    function logout() {
+      state.currentUserEmail = null;
+      saveState();
+      navigate('inicio');
+    }
+
+    function showDeleteConfirm() {
+      document.getElementById('deleteBox').style.display = 'block';
+    }
+
+    function confirmDeleteAccount() {
+      const val = document.getElementById('confirmDeleteInput').value.trim();
+      if (val !== 'ACEPTO') {
+        alert('Debes escribir exactamente ACEPTO en mayúsculas para eliminar la cuenta.');
+        return;
+      }
+      state.users = state.users.filter(u => u.email !== state.currentUserEmail);
+      state.currentUserEmail = null;
+      state.progress = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {} };
+      saveState();
+      navigate('inicio');
+    }
+
+    render();
+  </script>
+</body>
+</html>
