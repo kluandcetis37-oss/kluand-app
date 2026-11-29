@@ -701,55 +701,61 @@ function getCurrentUser() {
       navigate(page);
     }
 
-    function handleRegister() {
+    async function handleRegister() {
       const name = document.getElementById('regName').value.trim();
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value;
       const msg = document.getElementById('msg');
 
-      if (!name || !email || pass.length < 4) {
-        msg.innerHTML = '<div class="alert alert-error">Completa todos los campos (contraseña mínimo 4 caracteres).</div>';
+      if (!name || !email || pass.length < 6) {
+        msg.innerHTML = '<div class="alert alert-error">Completa todos los campos (contraseña mínimo 6 caracteres).</div>';
         return;
       }
-      if (state.users.some(u => u.email === email)) {
-        msg.innerHTML = '<div class="alert alert-error">Ese correo ya está registrado.</div>';
-        return;
+      msg.innerHTML = '<div class="alert alert-success">Creando cuenta en la nube...</div>';
+      try {
+        const res = await window.KluandCloud.register(name, email, pass);
+        state.currentUserEmail = res.user.email;
+        state.progress = res.progress;
+        saveState();
+        navigate('temas');
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-error">Error al registrar: ${err.message}</div>`;
       }
-      state.users.push({ name, email, pass });
-      state.currentUserEmail = email;
-      saveState();
-      navigate('temas');
     }
 
-    function handleLogin() {
+    async function handleLogin() {
       const email = document.getElementById('loginEmail').value.trim().toLowerCase();
       const pass = document.getElementById('loginPass').value;
       const msg = document.getElementById('msg');
-      const found = state.users.find(u => u.email === email && u.pass === pass);
-      if (!found) {
+      msg.innerHTML = '<div class="alert alert-success">Iniciando sesión...</div>';
+      try {
+        const res = await window.KluandCloud.login(email, pass);
+        state.currentUserEmail = res.user.email;
+        state.progress = res.progress;
+        saveState();
+        navigate('temas');
+      } catch (err) {
         msg.innerHTML = '<div class="alert alert-error">Correo o contraseña incorrectos.</div>';
-        return;
       }
-      state.currentUserEmail = found.email;
-      saveState();
-      navigate('temas');
     }
 
-    function handleRecover() {
+    async function handleRecover() {
       const email = document.getElementById('recEmail').value.trim().toLowerCase();
       const msg = document.getElementById('msg');
-      const found = state.users.find(u => u.email === email);
-      if (!found) {
-        msg.innerHTML = '<div class="alert alert-error">No encontramos ninguna cuenta con ese correo.</div>';
+      if (!email) {
+        msg.innerHTML = '<div class="alert alert-error">Escribe tu correo.</div>';
         return;
       }
-      const randomPass = 'KL-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      found.pass = randomPass;
-      saveState();
-      msg.innerHTML = `<div class="alert alert-success">Tu nueva contraseña aleatoria generada es: <strong>${randomPass}</strong>. Úsala para iniciar sesión.</div>`;
+      try {
+        await window.KluandCloud.recover(email);
+        msg.innerHTML = '<div class="alert alert-success">Listo. Te enviamos un enlace a tu correo (revisa también Spam) para crear una contraseña nueva.</div>';
+      } catch (err) {
+        msg.innerHTML = `<div class="alert alert-error">No se pudo enviar el correo: ${err.message}</div>`;
+      }
     }
 
-    function logout() {
+    async function logout() {
+      if (window.KluandCloud) await window.KluandCloud.logout();
       state.currentUserEmail = null;
       saveState();
       navigate('inicio');
@@ -759,19 +765,32 @@ function getCurrentUser() {
       document.getElementById('deleteBox').style.display = 'block';
     }
 
-    function confirmDeleteAccount() {
+    async function confirmDeleteAccount() {
       const val = document.getElementById('confirmDeleteInput').value.trim();
       if (val !== 'ACEPTO') {
         alert('Debes escribir exactamente ACEPTO en mayúsculas para eliminar la cuenta.');
         return;
       }
-      state.users = state.users.filter(u => u.email !== state.currentUserEmail);
-      state.currentUserEmail = null;
-      state.progress = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {} };
-      saveState();
-      navigate('inicio');
+      try {
+        if (window.KluandCloud) await window.KluandCloud.deleteAccount();
+        state.users = state.users.filter(u => u.email !== state.currentUserEmail);
+        state.currentUserEmail = null;
+        state.progress = { s1: {}, s2: {}, s3: {}, s4: {}, s5: {} };
+        saveState();
+        navigate('inicio');
+      } catch (err) {
+        alert('Por seguridad, cierra sesión, vuelve a entrar e intenta eliminar tu cuenta de nuevo.');
+      }
     }
-function onVerbSearch(val) {
+
+    window.onCloudSessionReady = function(cloudUser, cloudProgress) {
+      state.currentUserEmail = cloudUser.email;
+      if (cloudProgress) state.progress = Object.assign(state.progress, cloudProgress);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    };
+
+    function onVerbSearch(val) {
       state.verbFilter = val;
       render();
       const inp = document.getElementById('verbSearchInput');
