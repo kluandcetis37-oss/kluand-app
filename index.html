@@ -586,12 +586,12 @@ function getCurrentUser() {
           </div>
         `;
       } else if (state.route === 'terminos') {
-        app.innerHTML = `
+   app.innerHTML = `
           <div class="card selectable">
             <h2>Términos y Condiciones de Uso (México)</h2>
             <p><strong>1. Objeto:</strong> La aplicación educativa <em>Kluand</em>, desarrollada por Andrea Hernández y Claudia López para estudiantes de bachillerato (DGETI - CETIs 37), tiene fines estrictamente académicos y de apoyo al aprendizaje del idioma inglés.</p>
             <p><strong>2. Propiedad Intelectual:</strong> Los contenidos didácticos, diseños, logotipos e identidad gráfica están protegidos conforme a la Ley Federal del Derecho de Autor en México. Queda prohibida su reproducción comercial sin autorización.</p>
-            <p><strong>3. Uso Responsable:</strong> El estudiante se compromete a utilizar la herramienta de manera honesta para su formación académica. La aplicación funciona localmente en el dispositivo del usuario.</p>
+            <p><strong>3. Uso Responsable y Sincronización:</strong> El estudiante se compromete a utilizar la herramienta de manera honesta para su formación académica. La aplicación funciona con sincronización en la nube para conservar el progreso entre dispositivos y almacenamiento local para estudio sin conexión.</p>
             <button class="btn btn-primary" onclick="navigate('registro')">Entendido, volver al registro</button>
           </div>
         `;
@@ -599,12 +599,12 @@ function getCurrentUser() {
         app.innerHTML = `
           <div class="card selectable">
             <h2>Aviso y Políticas de Privacidad (México - LFPDPPP)</h2>
-            <p><strong>1. Responsable y Finalidad:</strong> En cumplimiento con la <em>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</em> de los Estados Unidos Mexicanos, se informa que los datos recabados (nombre completo y correo electrónico) se utilizan únicamente para identificar tu perfil escolar y guardar tu progreso de aprendizaje.</p>
-            <p><strong>2. Almacenamiento Local:</strong> Toda tu información y avance se resguardan exclusivamente en el almacenamiento local de tu dispositivo para permitir el funcionamiento sin internet y no se comparten ni transfieren a terceros.</p>
-            <p><strong>3. Derechos ARCO y Eliminación:</strong> Puedes consultar o eliminar definitivamente tus datos en cualquier momento desde el apartado <em>Perfil</em> mediante la opción de eliminación de cuenta.</p>
+            <p><strong>1. Responsable y Finalidad:</strong> En cumplimiento con la <em>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</em> de los Estados Unidos Mexicanos, se informa que los datos recabados (nombre completo, correo electrónico y avance académico) se utilizan únicamente para autenticar tu cuenta, sincronizar tu progreso de aprendizaje y gestionar la recuperación de acceso.</p>
+            <p><strong>2. Resguardo en la Nube y Seguridad de Contraseñas:</strong> Tu perfil y avance se almacenan con cifrado en tránsito y en reposo mediante los servicios de <strong>Google Firebase (Authentication y Cloud Firestore)</strong>, complementados con memoria local temporal en tu dispositivo para permitir el estudio sin internet. Las contraseñas se procesan mediante protocolos criptográficos de Firebase Authentication; ninguna persona administradora ni tercero tiene acceso a visualizarlas. Los datos no se comercializan ni transfieren con fines lucrativos.</p>
+            <p><strong>3. Derechos ARCO y Eliminación Definitiva:</strong> Puedes consultar o eliminar de forma permanente tu cuenta y todo tu historial tanto de la nube como de tu dispositivo en cualquier momento desde el apartado <em>Perfil</em> mediante la opción de eliminación de cuenta.</p>
             <button class="btn btn-primary" onclick="navigate('registro')">Entendido, volver al registro</button>
           </div>
-        `;
+        `;     
       } else if (state.route === 'temas') {
         const prog = calculateProgress();
         app.innerHTML = `
