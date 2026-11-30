@@ -54,6 +54,30 @@
       user-select: text;
     }
 
+    .girls-float-badge {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      object-position: center 76%;
+      transform: scale(1.25);
+      border-radius: 50%;
+      z-index: 60;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+    }
+
+    @media (max-width: 520px) {
+      .girls-float-badge {
+        width: 48px;
+        height: 48px;
+        top: auto;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+      }
+    }
+
     .app-shell {
       max-width: 780px;
       margin: 0 auto;
@@ -560,6 +584,7 @@
 </head>
 <body>
   <div id="ptr" class="ptr-indicator">Actualizando vista local...</div>
+  <img class="girls-float-badge" src="./ninas-kluand.jpg" alt="Kluand" onerror="this.style.display='none'" />
   <div id="app" class="app-shell"></div>
   <nav id="bottomNav" class="bottom-nav" style="display:none;"></nav>
 
