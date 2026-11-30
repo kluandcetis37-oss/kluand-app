@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kluand-pwa-v2';
+const CACHE_NAME = 'kluand-pwa-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -23,7 +23,15 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS_TO_CACHE))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      for (const asset of ASSETS_TO_CACHE) {
+        try {
+          await cache.add(asset);
+        } catch (err) {
+          console.warn('No se pudo precachear:', asset, err);
+        }
+      }
+    })
   );
   self.skipWaiting();
 });
@@ -40,6 +48,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       if (cachedResponse) {
@@ -55,7 +65,12 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => {
+          if (event.request.destination === 'image') {
+            return Response.error();
+          }
+          return caches.match('./index.html');
+        });
     })
   );
 });
