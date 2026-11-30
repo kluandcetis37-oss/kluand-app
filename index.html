@@ -259,6 +259,52 @@
       margin-bottom: 18px;
     }
 
+    .progress-flex {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pie-chart {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: background 0.4s ease;
+    }
+
+    .pie-center {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: #6b21a8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #fde047;
+    }
+
+    .pie-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pie-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
     .progress-bar-bg {
       background: rgba(255, 255, 255, 0.28);
       border-radius: 999px;
@@ -303,6 +349,23 @@
 
     .topic-tile:active {
       transform: scale(0.98);
+    }
+
+    .tile-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tile-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
     }
 
     .tile-s1 { background: #fce7f3; border: 2px solid #f9a8d4; }
@@ -808,41 +871,85 @@
         `;
       } else if (state.route === 'temas') {
         const prog = calculateProgress();
+        const a1 = prog.perSemester.s1;
+        const a2 = a1 + prog.perSemester.s2;
+        const a3 = a2 + prog.perSemester.s3;
+        const a4 = a3 + prog.perSemester.s4;
+        const a5 = a4 + prog.perSemester.s5;
+
+        const pieGradient = `conic-gradient(
+          #38bdf8 0% ${a1}%,
+          #fb923c ${a1}% ${a2}%,
+          #c084fc ${a2}% ${a3}%,
+          #f472b6 ${a3}% ${a4}%,
+          #34d399 ${a4}% ${a5}%,
+          rgba(255,255,255,0.25) ${a5}% 100%
+        )`;
+
         app.innerHTML = `
           <div class="progress-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <strong>Progreso General (5 Semestres)</strong>
-              <span style="font-size:1.4rem;font-weight:900;">${prog.total}%</span>
+            <div class="progress-flex">
+              <div class="pie-chart" style="background: ${pieGradient};">
+                <div class="pie-center">${prog.total}%</div>
+              </div>
+              <div style="flex:1;min-width:200px;">
+                <strong style="font-size:1.1rem;">Progreso General (5 Semestres)</strong>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" style="width:${prog.total}%"></div>
+                </div>
+                <small>Cada semestre completado equivale al 20% del avance total (2.5% por propósito formativo).</small>
+                <div class="pie-legend">
+                  <span class="pie-chip">🔵 S1: ${prog.perSemester.s1}%</span>
+                  <span class="pie-chip">🟠 S2: ${prog.perSemester.s2}%</span>
+                  <span class="pie-chip">🟣 S3: ${prog.perSemester.s3}%</span>
+                  <span class="pie-chip">🩷 S4: ${prog.perSemester.s4}%</span>
+                  <span class="pie-chip">🟢 S5: ${prog.perSemester.s5}%</span>
+                </div>
+              </div>
             </div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" style="width:${prog.total}%"></div>
-            </div>
-            <small>Cada semestre completado equivale al 20% del avance total (2.5% por propósito formativo).</small>
           </div>
 
           <div class="topics-grid">
             <div class="topic-tile tile-s1" onclick="navigate('semestre-1', true)">
-              <span>Semestre 1 (Inglés I - To Be, or Not to Be, That Is the Question)</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/semestre1.png" alt="Semestre 1" onerror="this.style.display='none'" />
+                <span>Semestre 1 (Inglés I - To Be, or Not to Be, That Is the Question)</span>
+              </div>
               <small>Avance: ${prog.perSemester.s1}% / 20%</small>
             </div>
             <div class="topic-tile tile-s2" onclick="navigate('semestre-2', true)">
-              <span>Semestre 2 (Inglés II - These Are a Few of My Favorite Things)</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/semestre2.png" alt="Semestre 2" onerror="this.style.display='none'" />
+                <span>Semestre 2 (Inglés II - These Are a Few of My Favorite Things)</span>
+              </div>
               <small>Avance: ${prog.perSemester.s2}% / 20%</small>
             </div>
             <div class="topic-tile tile-s3" onclick="navigate('semestre-3', true)">
-              <span>Semestre 3 (Inglés III - What We Were, We Share)</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/semestre3.png" alt="Semestre 3" onerror="this.style.display='none'" />
+                <span>Semestre 3 (Inglés III - What We Were, We Share)</span>
+              </div>
               <small>Avance: ${prog.perSemester.s3}% / 20%</small>
             </div>
             <div class="topic-tile tile-s4" onclick="navigate('semestre-4', true)">
-              <span>Semestre 4 (Inglés IV - Growing Through Experience)</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/semestre4.png" alt="Semestre 4" onerror="this.style.display='none'" />
+                <span>Semestre 4 (Inglés IV - Growing Through Experience)</span>
+              </div>
               <small>Avance: ${prog.perSemester.s4}% / 20%</small>
             </div>
             <div class="topic-tile tile-s5" onclick="navigate('semestre-5', true)">
-              <span>Semestre 5 (Inglés V - Connecting Ideas and Perspectives)</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/semestre5.png" alt="Semestre 5" onerror="this.style.display='none'" />
+                <span>Semestre 5 (Inglés V - Connecting Ideas and Perspectives)</span>
+              </div>
               <small>Avance: ${prog.perSemester.s5}% / 20%</small>
             </div>
             <div class="topic-tile tile-verbs" onclick="navigate('verbs', true)">
-              <span>Verbs</span>
+              <div class="tile-header">
+                <img class="tile-thumb" src="./img/verbs.png" alt="Verbs" onerror="this.style.display='none'" />
+                <span>Verbs</span>
+              </div>
               <small>Tabla de consulta (100 verbos comunes)</small>
             </div>
           </div>
