@@ -815,6 +815,12 @@
           app.innerHTML = `${topBarHtml}${window.KluandSemestre1.renderHtml()}`;
         } else if (state.route === 'semestre-2' && window.KluandSemestre2) {
           app.innerHTML = `${topBarHtml}${window.KluandSemestre2.renderHtml()}`;
+        } else if (state.route === 'semestre-3' && window.KluandSemestre3) {
+          app.innerHTML = `${topBarHtml}${window.KluandSemestre3.renderHtml()}`;
+        } else if (state.route === 'semestre-4' && window.KluandSemestre4) {
+          app.innerHTML = `${topBarHtml}${window.KluandSemestre4.renderHtml()}`;
+        } else if (state.route === 'semestre-5' && window.KluandSemestre5) {
+          app.innerHTML = `${topBarHtml}${window.KluandSemestre5.renderHtml()}`;
         } else {
           app.innerHTML = `${topBarHtml}<div class="card"><h2>${state.route.toUpperCase()}</h2><p>Módulo listo para cargar contenido.</p></div>`;
         }
