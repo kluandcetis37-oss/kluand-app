@@ -1,29 +1,15 @@
 (function () {
-  function generar20Ejercicios(baseEjercicios, temaEtiqueta) {
+  function generar20Ejercicios(baseEjercicios) {
     const lista = [];
-    const total = 20;
-
-    for (let i = 0; i < total; i++) {
+    for (let i = 0; i < 20; i++) {
       const base = baseEjercicios[i % baseEjercicios.length];
-      const vuelta = Math.floor(i / baseEjercicios.length);
-
-      if (vuelta === 0) {
-        lista.push({
-          pregunta: base.pregunta,
-          opciones: [...base.opciones],
-          correcta: base.correcta,
-          porqueError: base.porqueError
-        });
-      } else {
-        lista.push({
-          pregunta: `[Ejercicio ${i + 1} · ${temaEtiqueta}] ${base.pregunta}`,
-          opciones: [...base.opciones],
-          correcta: base.correcta,
-          porqueError: `${base.porqueError} Respuesta correcta: ${base.opciones[base.correcta]}.`
-        });
-      }
+      lista.push({
+        pregunta: base.pregunta,
+        opciones: [...base.opciones],
+        correcta: base.correcta,
+        porqueError: base.porqueError
+      });
     }
-
     return lista;
   }
 
@@ -40,18 +26,27 @@
         contenidos: [
           {
             id: "s3_p1_c1",
-            titulo: "Was / Were en afirmativo, negativo, preguntas y respuestas cortas",
-            resumenCorto: "Concordancia con singular y plural en pasado, contracciones wasn't / weren't e inversión interrogativa.",
+            titulo: "Past of To Be — Was & Were",
+            resumenCorto: "Singular and plural past forms of To Be, contractions (wasn't / weren't), and short answers.",
             subcontenidos: [
-              "Afirmativo: I / He / She / It + was | You / We / They + were",
-              "Negativo: wasn't (was not) y weren't (were not)",
-              "Preguntas y respuestas cortas: Was she...? / Were they...? — Yes, she was. / No, they weren't."
+              "Affirmative: I/he/she/it + was | you/we/they + were",
+              "Negative: wasn't (was not) / weren't (were not)",
+              "Questions & short answers: Was she...? / Were they...?"
             ],
             explicacion:
-              "El pasado del verbo 'to be' ('ser' o 'estar' en pasado) tiene dos formas principales:\n\n" +
-              "• Usa 'was' con 'I', 'he', 'she' e 'it' (y sujetos singulares como 'my day' o 'the concert').\n" +
-              "• Usa 'were' con 'you', 'we' y 'they' (y sujetos plurales como 'my friends' or 'the students').\n" +
-              "• Para negar usa 'was not' ('wasn't') o 'were not' ('weren't'). Para preguntar, coloca 'Was' o 'Were' antes del sujeto.",
+              "El pasado del verbo 'to be' ('ser' o 'estar' en pasado) tiene dos formas: 'was' y 'were'.\n\n" +
+              "• Usa 'was' con 'I, he, she, it' y 'were' con 'you, we, they'.\n" +
+              "• Para negar o preguntar no se usa 'did'; se usa 'wasn't / weren't' o se invierte 'Was / Were + sujeto'.",
+            tablas: [
+              {
+                titulo: "Was / Were Conjugation",
+                encabezados: ["Subject", "Affirmative", "Negative", "Question"],
+                filas: [
+                  ["I / He / She / It", "was", "wasn't (was not)", "Was + subject...?"],
+                  ["You / We / They", "were", "weren't (were not)", "Were + subject...?"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I was very excited on my first day at CETIs 37.", es: "Estaba muy emocionado en mi primer día en el CETIs 37." },
               { en: "We were at the science fair last Friday.", es: "Estuvimos en la feria de ciencias el viernes pasado." },
@@ -60,42 +55,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa: 'Yesterday, my friends and I ___ at the park.'",
+                pregunta: "Yesterday, my friends and I ___ at the park.",
                 opciones: ["was", "were", "is"],
                 correcta: 1,
-                porqueError: "'My friends and I' es plural (equivale a 'we') y está en pasado ('Yesterday'), por lo que lleva 'were'."
+                porqueError: "'My friends and I' es plural (equivale a 'we') en pasado y lleva 'were'."
               },
               {
-                pregunta: "Completa: 'She ___ tired after the long trip.'",
+                pregunta: "She ___ tired after the long trip.",
                 opciones: ["were", "are", "was"],
                 correcta: 2,
-                porqueError: "'She' es singular en pasado, por lo tanto corresponde 'was'."
+                porqueError: "'She' es singular en pasado y corresponde 'was'."
               },
               {
-                pregunta: "Elige la forma negativa contraída correcta de 'were not':",
+                pregunta: "Contraction of 'were not':",
                 opciones: ["wasn't", "weren't", "werent't"],
                 correcta: 1,
-                porqueError: "La contracción de 'were not' se escribe 'weren't'."
+                porqueError: "La contracción correcta de 'were not' es 'weren't'."
               },
               {
-                pregunta: "Completa la pregunta: '___ they happy with the result?'",
+                pregunta: "___ they happy with the result?",
                 opciones: ["Was", "Were", "Do"],
                 correcta: 1,
-                porqueError: "Con 'they' en pasado del verbo To Be se pregunta con 'Were' al inicio."
+                porqueError: "Con 'they' en pasado de To Be se pregunta con 'Were'."
               },
               {
-                pregunta: "¿Cuál es una respuesta corta correcta para 'Was he at school?'?",
+                pregunta: "Short answer to 'Was he at school?':",
                 opciones: ["Yes, he was.", "Yes, he were.", "No, he weren't."],
                 correcta: 0,
                 porqueError: "Para 'he' en pasado se usa 'was' ('Yes, he was.')."
               }
-            ], "Pasado de To Be"),
+            ]),
             resumenUnidad:
-              "Aprendiste a expresar estados, ubicaciones y características en el pasado con 'was' y 'were' en oraciones afirmativas, negativas e interrogativas.",
+              "You described past states, locations, and feelings with was, were, wasn't, and weren't.",
             puntosClave: [
-              "I / He / She / It + was (wasn't); You / We / They + were (weren't).",
-              "Para preguntar con To Be en pasado, coloca 'Was' o 'Were' antes del sujeto.",
-              "No uses 'did' para negar o preguntar con 'was' o 'were'."
+              "I / he / she / it -> was (wasn't); you / we / they -> were (weren't).",
+              "Invert Was / Were before the subject to ask questions.",
+              "Do not use did with was or were."
             ]
           }
         ]
@@ -109,18 +104,27 @@
         contenidos: [
           {
             id: "s3_p2_c1",
-            titulo: "Marcadores temporales del pasado (yesterday, last, ago)",
-            resumenCorto: "Diferencia y colocación de expresiones temporales para situar acciones terminadas.",
+            titulo: "Past Time Expressions (Yesterday, Last, Ago)",
+            resumenCorto: "Placement and meaning of past time markers for finished events.",
             subcontenidos: [
-              "Yesterday y sus combinaciones: yesterday morning, yesterday evening",
-              "Last + periodo: last night, last week, last month, last year, last summer",
-              "Cantidad de tiempo + ago: two days ago, three years ago"
+              "yesterday morning / afternoon / evening",
+              "last night / last week / last month / last year",
+              "[time period] + ago (two days ago, five years ago)"
             ],
             explicacion:
-              "Los marcadores de tiempo en pasado indican cuándo ocurrió una acción concluida:\n\n" +
-              "• 'Yesterday' significa 'ayer' ('yesterday morning').\n" +
-              "• 'Last' significa 'pasado/a' ('last night', 'last weekend', 'last year'). No se dice 'the last week' para referirse a la semana pasada.\n" +
-              "• 'Ago' significa 'hace' y SIEMPRE va después de la cantidad de tiempo ('five minutes ago', 'two weeks ago').",
+              "Los marcadores temporales del pasado sitúan cuándo ocurrió una acción ya terminada.\n\n" +
+              "• Usa 'last night' (no 'yesterday night') y coloca 'ago' después de la cantidad de tiempo ('two days ago').",
+            tablas: [
+              {
+                titulo: "Past Time Markers",
+                encabezados: ["Marker", "Position / Pattern", "Example"],
+                filas: [
+                  ["yesterday", "Before or after clause", "Yesterday morning, it rained."],
+                  ["last", "Before time unit (no 'the')", "last night / last weekend"],
+                  ["ago", "After duration", "three days ago"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "We visited our grandparents last weekend.", es: "Visitamos a nuestros abuelos el fin de semana pasado." },
               { en: "I finished my math project two days ago.", es: "Terminé mi proyecto de matemáticas hace dos días." },
@@ -129,42 +133,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Dónde se coloca correctamente la palabra 'ago'?",
+                pregunta: "Correct placement of 'ago':",
                 opciones: ["Ago two days I arrived.", "I arrived two days ago.", "I arrived ago two days."],
                 correcta: 1,
-                porqueError: "'Ago' siempre va después de la expresión de cantidad de tiempo ('two days ago')."
+                porqueError: "'Ago' siempre va después de la cantidad de tiempo ('two days ago')."
               },
               {
-                pregunta: "Completa: 'We had a great celebration ___ night.'",
+                pregunta: "We had a great celebration ___ night.",
                 opciones: ["yesterday", "last", "ago"],
                 correcta: 1,
-                porqueError: "Para 'noche' en pasado se dice 'last night' (no 'yesterday night')."
+                porqueError: "Para 'noche' en pasado se dice 'last night'."
               },
               {
-                pregunta: "¿Cuál expresión es correcta para referirse a la noche anterior?",
+                pregunta: "Choose the natural past phrase:",
                 opciones: ["yesterday night", "last night", "night ago"],
                 correcta: 1,
-                porqueError: "En inglés se dice 'last night', no 'yesterday night'."
+                porqueError: "En inglés se usa 'last night', no 'yesterday night'."
               },
               {
-                pregunta: "Completa: 'The bell rang ten minutes ___.'",
+                pregunta: "The bell rang ten minutes ___.",
                 opciones: ["last", "yesterday", "ago"],
                 correcta: 2,
                 porqueError: "'Ten minutes ago' significa 'hace diez minutos'."
               },
               {
-                pregunta: "Completa: 'I studied for the quiz ___ afternoon.'",
+                pregunta: "I studied for the quiz ___ afternoon.",
                 opciones: ["yesterday", "ago", "since"],
                 correcta: 0,
                 porqueError: "'Yesterday afternoon' significa 'ayer por la tarde'."
               }
-            ], "Tiempo en pasado"),
+            ]),
             resumenUnidad:
-              "Identificaste y aplicaste marcadores de tiempo pasados como 'yesterday', 'last' y 'ago' para situar experiencias en el tiempo.",
+              "You located past events in time using yesterday, last, and ago.",
             puntosClave: [
-              "Usa 'last night', no 'yesterday night'.",
-              "'Ago' va al final de la medida de tiempo ('three days ago').",
-              "Los marcadores pasados anclan la acción en un momento ya concluido."
+              "Use 'last night', not 'yesterday night'.",
+              "Place 'ago' after the time expression ('two days ago').",
+              "Past markers anchor completed actions in past time."
             ]
           }
         ]
@@ -178,19 +182,28 @@
         contenidos: [
           {
             id: "s3_p3_c1",
-            titulo: "Reglas de formación de verbos regulares en pasado",
-            resumenCorto: "Agregar -ed, -d o -ied y evitar duplicaciones o cambios incorrectos.",
+            titulo: "Simple Past — Regular Verbs (-ed Spelling Rules)",
+            resumenCorto: "Adding -ed, -d, or -ied and doubling final consonants in short CVC verbs.",
             subcontenidos: [
-              "Regla general: verbo + -ed (play -> played, walk -> walked)",
-              "Verbos terminados en -e: solo + -d (like -> liked, live -> lived)",
-              "Consonante + y -> -ied (study -> studied, try -> tried) y CVC corto (stop -> stopped)"
+              "Most regular verbs: + -ed (walk -> walked)",
+              "Ending in -e: + -d (like -> liked)",
+              "Consonant + y -> -ied (study -> studied) | CVC -> double consonant (stop -> stopped)"
             ],
             explicacion:
-              "Los verbos regulares forman su pasado simple agregando terminaciones a la forma base:\n\n" +
-              "• La mayoría agrega '-ed' ('clean -> cleaned', 'watch -> watched').\n" +
-              "• Si ya terminan en '-e', solo agregas '-d' ('like -> liked', 'arrive -> arrived').\n" +
-              "• Si terminan en consonante + 'y', cambias 'y' por '-ied' ('study -> studied'). Si hay vocal antes de 'y', solo agregas '-ed' ('played').\n" +
-              "• En verbos cortos de una sílaba consonante-vocal-consonante (como 'stop' o 'plan'), se duplica la última consonante ('stopped', 'planned').",
+              "Los verbos regulares en Pasado Simple tienen la misma forma para todos los pronombres y siguen reglas ortográficas claras.\n\n" +
+              "• Cambia consonante + 'y' a '-ied' ('study -> studied'), pero si hay vocal antes de 'y' solo añade '-ed' ('play -> played').",
+            tablas: [
+              {
+                titulo: "Regular Past Spelling Rules",
+                encabezados: ["Ending / Pattern", "Base Verb", "Past Simple"],
+                filas: [
+                  ["Most verbs (+ -ed)", "walk / clean", "walked / cleaned"],
+                  ["Ends in -e (+ -d)", "like / live", "liked / lived"],
+                  ["Consonant + y (-> -ied)", "study / try", "studied / tried"],
+                  ["Short CVC (double + -ed)", "stop / plan", "stopped / planned"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I studied with my classmates for two hours yesterday.", es: "Estudié con mis compañeros durante dos horas ayer." },
               { en: "She liked the presentation about renewable energy.", es: "A ella le gustó la presentación sobre energía renovable." },
@@ -199,42 +212,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Cuál es el pasado regular correcto de 'study'?",
+                pregunta: "Regular past of 'study':",
                 opciones: ["studyed", "studied", "studyd"],
                 correcta: 1,
-                porqueError: "Al terminar en consonante ('d') + 'y', se cambia la 'y' por '-ied' ('studied')."
+                porqueError: "Consonante ('d') + 'y' cambia a '-ied' ('studied')."
               },
               {
-                pregunta: "¿Cuál es el pasado regular correcto de 'like'?",
+                pregunta: "Regular past of 'like':",
                 opciones: ["liked", "likeed", "likied"],
                 correcta: 0,
-                porqueError: "Como 'like' ya termina en 'e', solo se agrega '-d' ('liked')."
+                porqueError: "Al terminar en 'e', solo se agrega '-d' ('liked')."
               },
               {
-                pregunta: "¿Cuál es el pasado regular correcto de 'stop'?",
+                pregunta: "Regular past of 'stop':",
                 opciones: ["stoped", "stopped", "stopied"],
                 correcta: 1,
-                porqueError: "'Stop' es un verbo corto consonante-vocal-consonante y duplica la 'p' antes de '-ed' ('stopped')."
+                porqueError: "'Stop' es corto (CVC) y duplica la 'p' antes de '-ed' ('stopped')."
               },
               {
-                pregunta: "¿Por qué 'play' se escribe 'played' y no 'plaied'?",
-                opciones: ["Porque lleva una vocal ('a') antes de 'y'.", "Porque es un verbo irregular.", "Porque termina en consonante."],
+                pregunta: "Why is 'play' written 'played'?",
+                opciones: ["Vowel before 'y' keeps 'y' + -ed", "It is irregular", "Ends in consonant"],
                 correcta: 0,
-                porqueError: "Cuando hay una vocal antes de 'y', se conserva la 'y' y solo se agrega '-ed' ('played')."
+                porqueError: "Cuando hay vocal antes de 'y', se conserva 'y' y se agrega '-ed' ('played')."
               },
               {
-                pregunta: "Completa: 'Last week, we ___ a new topic in English.'",
+                pregunta: "Last week, we ___ a new topic in English.",
                 opciones: ["start", "started", "starting"],
                 correcta: 1,
-                porqueError: "'Last week' indica pasado, por lo que el verbo regular lleva '-ed' ('started')."
+                porqueError: "'Last week' indica pasado y el verbo regular lleva '-ed' ('started')."
               }
-            ], "Pasado simple regulares"),
+            ]),
             resumenUnidad:
-              "Aplicaste las reglas ortográficas de los verbos regulares en pasado simple (-ed, -d, -ied y duplicación consonántica).",
+              "You applied regular past spelling rules (-ed, -d, -ied, and consonant doubling).",
             puntosClave: [
-              "Consonante + 'y' -> '-ied' ('studied'); vocal + 'y' -> '-ed' ('played').",
-              "Verbos terminados en 'e' solo añaden '-d' ('liked').",
-              "En pasado simple la forma regular es igual para todos los pronombres (I, you, he, she, it, we, they)."
+              "Consonant + y -> -ied ('studied'); vowel + y -> -ed ('played').",
+              "Verbs ending in -e add -d ('liked').",
+              "Regular past forms are identical for all subjects."
             ]
           }
         ]
@@ -248,18 +261,27 @@
         contenidos: [
           {
             id: "s3_p4_c1",
-            titulo: "Verbos irregulares en oraciones afirmativas del pasado",
-            resumenCorto: "Formas irregulares clave (go -> went, have -> had, see -> saw, make -> made, take -> took).",
+            titulo: "Simple Past — Common Irregular Verbs",
+            resumenCorto: "Irregular past forms (went, had, saw, made, took, bought) without -ed.",
             subcontenidos: [
-              "go -> went, come -> came, see -> saw, eat -> ate, drink -> drank",
+              "go -> went, see -> saw, eat -> ate, drink -> drank",
               "have -> had, do -> did, make -> made, take -> took, buy -> bought",
-              "Evitar agregar '-ed' a verbos irregulares ('went', no 'goed')"
+              "No -ed on irregular affirmative past verbs"
             ],
             explicacion:
-              "A diferencia de los verbos regulares, los verbos irregulares NO forman su pasado con '-ed'; cambian su raíz o escritura:\n\n" +
-              "• 'go' -> 'went' (fui/fue) | 'have' -> 'had' (tuve/tenía) | 'see' -> 'saw' (vi/vio).\n" +
-              "• 'make' -> 'made' (hice/hizo) | 'take' -> 'took' (tomé/tomó) | 'buy' -> 'bought' (compré/compró).\n" +
-              "• Es indispensable memorizarlos mediante práctica y consulta constante en tu tabla de verbos.",
+              "Los verbos irregulares no forman su pasado añadiendo '-ed'; cambian su forma.\n\n" +
+              "• Evita formas inexistentes como 'goed', 'haved' o 'maked' en oraciones afirmativas del pasado.",
+            tablas: [
+              {
+                titulo: "Common Irregular Verbs in Past Simple",
+                encabezados: ["Base Form", "Past Simple", "Spanish Meaning"],
+                filas: [
+                  ["go / see", "went / saw", "ir / ver"],
+                  ["have / make", "had / made", "tener / hacer"],
+                  ["take / buy", "took / bought", "tomar / comprar"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "We went to a museum in Mexico City last month.", es: "Fuimos a un museo en la Ciudad de México el mes pasado." },
               { en: "I had a great time with my family on Sunday.", es: "La pasé muy bien con mi familia el domingo." },
@@ -268,42 +290,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Cuál es el pasado irregular correcto de 'go'?",
+                pregunta: "Irregular past of 'go':",
                 opciones: ["goed", "went", "gone"],
                 correcta: 1,
-                porqueError: "'Go' es un verbo irregular y su pasado simple es 'went' (nunca 'goed')."
+                porqueError: "El pasado simple irregular de 'go' es 'went', no 'goed'."
               },
               {
-                pregunta: "Completa: 'Yesterday morning, I ___ breakfast at seven.'",
+                pregunta: "Yesterday morning, I ___ breakfast at seven.",
                 opciones: ["haved", "had", "has"],
                 correcta: 1,
                 porqueError: "El pasado simple de 'have' es 'had'."
               },
               {
-                pregunta: "¿Cuál es el pasado simple irregular de 'see'?",
+                pregunta: "Irregular past of 'see':",
                 opciones: ["seed", "saw", "seen"],
                 correcta: 1,
                 porqueError: "El pasado simple de 'see' es 'saw'."
               },
               {
-                pregunta: "Completa: 'She ___ a delicious cake for her mom's birthday.'",
+                pregunta: "She ___ a delicious cake for her mom's birthday.",
                 opciones: ["maked", "made", "making"],
                 correcta: 1,
-                porqueError: "'Make' es irregular y su pasado simple es 'made'."
+                porqueError: "El pasado simple irregular de 'make' es 'made'."
               },
               {
-                pregunta: "¿Cuál es el pasado simple de 'buy'?",
+                pregunta: "Irregular past of 'buy':",
                 opciones: ["buyed", "bought", "brought"],
                 correcta: 1,
-                porqueError: "El pasado de 'buy' es 'bought' ('brought' es el pasado de 'bring')."
+                porqueError: "El pasado simple de 'buy' es 'bought'."
               }
-            ], "Verbos irregulares"),
+            ]),
             resumenUnidad:
-              "Identificaste verbos irregulares comunes en pasado simple y evitaste aplicarles la terminación regular '-ed'.",
+              "You recognized and used common irregular verbs in past simple without adding -ed.",
             puntosClave: [
-              "Los verbos irregulares cambian su forma en pasado ('went', 'had', 'saw', 'made').",
-              "No agregues '-ed' a verbos irregulares en oraciones afirmativas.",
-              "Apóyate en la sección Verbs para repasar las formas base y de pasado."
+              "Irregular verbs change form in the past ('went', 'had', 'saw', 'made').",
+              "Do not add -ed to irregular past verbs in affirmative sentences.",
+              "Review verb forms regularly in the Verbs section."
             ]
           }
         ]
@@ -317,18 +339,27 @@
         contenidos: [
           {
             id: "s3_p5_c1",
-            titulo: "Uso del auxiliar Did / Didn't y retorno al verbo base",
-            resumenCorto: "Didn't + verbo base en negativo, Did + sujeto + verbo base en pregunta y respuestas cortas.",
+            titulo: "Simple Past — Did & Didn't + Base Verb",
+            resumenCorto: "Negative didn't + base verb, interrogative Did + subject + base verb, and short answers.",
             subcontenidos: [
-              "Negativo: sujeto + didn't + verbo base (I didn't go, she didn't play)",
-              "Pregunta: Did + sujeto + verbo base + ? (Did you finish?)",
-              "Regla clave: 'did' y 'didn't' ya marcan el pasado; el verbo principal NO va en pasado"
+              "Negative: subject + didn't + base verb",
+              "Question: Did + subject + base verb + ?",
+              "Short answers: Yes, I did. / No, I didn't."
             ],
             explicacion:
-              "En Presente Simple usas 'do/does'; en Pasado Simple (con verbos de acción distintos a 'to be') usas 'did' y 'didn't' para TODAS las personas:\n\n" +
-              "• Negativo: 'Sujeto + didn't + verbo en forma base' ('We didn't go', nunca 'didn't went').\n" +
-              "• Pregunta: 'Did + sujeto + verbo en forma base + ?' ('Did you study?').\n" +
-              "• Respuestas cortas: 'Yes, I did.' / 'No, I didn't.' (o con el pronombre correspondiente).",
+              "Con verbos de acción en Pasado Simple usamos 'did' y 'didn't' para todas las personas.\n\n" +
+              "• Después de 'did' o 'didn't', el verbo principal vuelve a su forma base ('didn't go', nunca 'didn't went').",
+            tablas: [
+              {
+                titulo: "Did / Didn't Structure",
+                encabezados: ["Form", "Particles Order", "Example"],
+                filas: [
+                  ["Negative", "Subject + didn't + base verb", "He didn't go out."],
+                  ["Interrogative", "Did + Subject + base verb + ?", "Did you finish?"],
+                  ["Short Answer", "Yes, [subj] did. / No, [subj] didn't.", "No, they didn't."]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I didn't watch TV last night; I read a book.", es: "No vi televisión anoche; leí un libro." },
               { en: "Did you finish your English assignment? — Yes, I did.", es: "¿Terminaste tu tarea de inglés? — Sí, sí la terminé." },
@@ -337,42 +368,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Cuál oración negativa en pasado simple es correcta?",
+                pregunta: "Choose the correct negative sentence:",
                 opciones: ["She didn't went there.", "She didn't go there.", "She don't went there."],
                 correcta: 1,
-                porqueError: "Después de 'didn't', el verbo principal vuelve a su forma base ('go'), no se usa 'went'."
+                porqueError: "Después de 'didn't' se usa la forma base ('go'), no 'went'."
               },
               {
-                pregunta: "Completa la pregunta: '___ you understand the explanation?'",
+                pregunta: "___ you understand the explanation?",
                 opciones: ["Do", "Did", "Were"],
                 correcta: 1,
-                porqueError: "Para preguntar sobre una acción pasada con verbo principal se usa 'Did' al inicio."
+                porqueError: "Para preguntar sobre una acción pasada con verbo principal se usa 'Did'."
               },
               {
-                pregunta: "¿Cuál es la respuesta corta negativa correcta a 'Did they visit the museum?'?",
+                pregunta: "Negative short answer to 'Did they visit the museum?':",
                 opciones: ["No, they didn't.", "No, they don't.", "No, they weren't."],
                 correcta: 0,
                 porqueError: "Las preguntas con 'Did they...' se responden en negativo con 'No, they didn't.'."
               },
               {
-                pregunta: "Completa: 'We ___ play soccer yesterday because it rained.'",
+                pregunta: "We ___ play soccer yesterday because it rained.",
                 opciones: ["didn't", "weren't", "don't"],
                 correcta: 0,
-                porqueError: "Para negar una acción pasada con el verbo 'play' se usa 'didn't'."
+                porqueError: "Para negar una acción pasada con 'play' se usa 'didn't'."
               },
               {
-                pregunta: "¿Cuál oración tiene un error gramatical?",
+                pregunta: "Which sentence contains a grammar error?",
                 opciones: ["Did he buy a new phone?", "He didn't bought a new phone.", "He didn't buy a new phone."],
                 correcta: 1,
-                porqueError: "Con 'didn't' se usa la forma base 'buy', no el pasado 'bought'."
+                porqueError: "Con 'didn't' corresponde la forma base 'buy', no 'bought'."
               }
-            ], "Did y Didn't"),
+            ]),
             resumenUnidad:
-              "Aprendiste a formular oraciones negativas y preguntas en pasado simple con 'did' y 'didn't' manteniendo el verbo en forma base.",
+              "You formed past negatives and questions with did and didn't while keeping main verbs in base form.",
             puntosClave: [
-              "'Did' y 'didn't' aplican para todos los sujetos (I, you, he, she, it, we, they).",
-              "El verbo principal siempre va en forma base después de 'did' o 'didn't'.",
-              "Responde brevemente con 'Yes, [sujeto] did.' o 'No, [sujeto] didn't.'."
+              "Did and didn't work with all subjects.",
+              "Use the base verb after did or didn't.",
+              "Answer briefly with Yes/No + subject + did/didn't."
             ]
           }
         ]
@@ -386,18 +417,28 @@
         contenidos: [
           {
             id: "s3_p6_c1",
-            titulo: "Estructura de Pasado Continuo y formación del gerundio (-ing)",
-            resumenCorto: "Was/were + verbo-ing para acciones en progreso en un punto o lapso del pasado.",
+            titulo: "Past Continuous — Was/Were + Verb-ing",
+            resumenCorto: "Actions in progress at a past moment and -ing spelling adjustments.",
             subcontenidos: [
-              "Afirmativo: I/he/she/it + was + verb-ing | you/we/they + were + verb-ing",
-              "Negativo y pregunta: wasn't/weren't + verb-ing | Was/Were + sujeto + verb-ing?",
-              "Reglas de -ing: quitar 'e' final (make -> making), duplicar CVC (run -> running)"
+              "Affirmative: I/he/she/it + was + verb-ing | you/we/they + were + verb-ing",
+              "Negative & question: wasn't/weren't + verb-ing | Was/Were + subject + verb-ing?",
+              "-ing spelling: drop final -e (write -> writing), double CVC (run -> running)"
             ],
             explicacion:
-              "El Pasado Continuo muestra una acción que estaba en desarrollo en un momento concreto del pasado:\n\n" +
-              "• Estructura: 'was' o 'were' + verbo terminado en '-ing' ('She was studying at 6:00 p.m.').\n" +
-              "• Reglas básicas del '-ing': si el verbo termina en una 'e' simple, se quita ('write -> writing'); si es consonante-vocal-consonante corto, se duplica la última consonante ('sit -> sitting').\n" +
-              "• Los verbos de estado como 'know', 'like', 'love' o 'want' normalmente no se usan en continuo.",
+              "El Pasado Continuo expresa una acción que estaba en desarrollo en un momento específico del pasado.\n\n" +
+              "• Combina 'was' o 'were' con el verbo en '-ing'. Si el verbo termina en '-e' simple se elimina ('write -> writing'); si es corto CVC se duplica la consonante final ('run -> running').",
+            tablas: [
+              {
+                titulo: "Past Continuous Structure & -ing Forms",
+                encabezados: ["Pattern / Rule", "Base Verb", "Past Continuous Form"],
+                filas: [
+                  ["Singular (was + -ing)", "study", "was studying"],
+                  ["Plural (were + -ing)", "listen", "were listening"],
+                  ["Drop final -e + -ing", "write / make", "writing / making"],
+                  ["CVC double + -ing", "run / sit", "running / sitting"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "At seven o'clock last night, I was doing my homework.", es: "A las siete en punto anoche, yo estaba haciendo mi tarea." },
               { en: "They were practicing for the presentation when I arrived.", es: "Ellos estaban practicando para la presentación cuando llegué." },
@@ -406,42 +447,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa en pasado continuo: 'They ___ listening to the teacher.'",
+                pregunta: "They ___ listening to the teacher.",
                 opciones: ["was", "were", "are"],
                 correcta: 1,
-                porqueError: "'They' es plural y en pasado continuo requiere 'were' + verbo-ing ('were listening')."
+                porqueError: "'They' es plural y en pasado continuo lleva 'were' + 'listening'."
               },
               {
-                pregunta: "¿Cuál es la forma correcta con '-ing' de 'write'?",
+                pregunta: "-ing form of 'write':",
                 opciones: ["writeing", "writing", "writting"],
                 correcta: 1,
-                porqueError: "Cuando un verbo termina en una 'e' muda simple ('write'), se elimina la 'e' antes de agregar '-ing' ('writing')."
+                porqueError: "Al terminar en 'e' simple ('write'), se quita la 'e' antes de '-ing' ('writing')."
               },
               {
-                pregunta: "Completa: 'She ___ cooking dinner at eight p.m.'",
+                pregunta: "She ___ cooking dinner at eight p.m.",
                 opciones: ["were", "was", "did"],
                 correcta: 1,
                 porqueError: "Para 'She' en pasado continuo se usa 'was' + 'cooking'."
               },
               {
-                pregunta: "¿Cuál es la forma '-ing' correcta de 'run'?",
+                pregunta: "-ing form of 'run':",
                 opciones: ["runing", "running", "runned"],
                 correcta: 1,
-                porqueError: "'Run' es un verbo corto consonante-vocal-consonante y duplica la 'n' ('running')."
+                porqueError: "'Run' es corto (CVC) y duplica la 'n' ('running')."
               },
               {
-                pregunta: "Completa la pregunta: '___ you studying when I called?'",
+                pregunta: "___ you studying when I called?",
                 opciones: ["Was", "Were", "Did"],
                 correcta: 1,
-                porqueError: "Con 'you' en pasado continuo se pregunta con 'Were' ('Were you studying...?')."
+                porqueError: "Con 'you' en pasado continuo se pregunta con 'Were'."
               }
-            ], "Pasado continuo"),
+            ]),
             resumenUnidad:
-              "Construiste oraciones en Pasado Continuo con 'was/were + verb-ing' para describir acciones en progreso en el pasado.",
+              "You formed past continuous sentences with was/were + verb-ing for actions in progress in the past.",
             puntosClave: [
-              "Usa 'was' con I/he/she/it y 'were' con you/we/they, seguido de verbo-ing.",
-              "Quita la 'e' final en verbos como 'make -> making' o 'write -> writing'.",
-              "Duplica la consonante final en verbos cortos como 'run -> running' o 'sit -> sitting'."
+              "Use was with I/he/she/it and were with you/we/they + verb-ing.",
+              "Drop final -e before -ing ('write -> writing').",
+              "Double final consonants in short CVC verbs ('run -> running')."
             ]
           }
         ]
@@ -455,18 +496,26 @@
         contenidos: [
           {
             id: "s3_p7_c1",
-            titulo: "Pasado Continuo vs. Pasado Simple con When y While",
-            resumenCorto: "Acción larga en progreso (pasado continuo) vs. evento que ocurre o interrumpe (pasado simple).",
+            titulo: "Past Continuous vs. Past Simple with When & While",
+            resumenCorto: "Background action in progress vs. shorter or interrupting past event.",
             subcontenidos: [
-              "While suele introducir la acción en desarrollo (While I was walking...)",
-              "When suele introducir el evento puntual o momento (When the phone rang...)",
-              "Contraste narrativo en anécdotas y relatos"
+              "While + action in progress (was/were + -ing)",
+              "When + interrupting or specific event (past simple)",
+              "Combining tenses in past narratives"
             ],
             explicacion:
-              "Al contar una anécdota, es común combinar ambos tiempos:\n\n" +
-              "• El Pasado Continuo describe el contexto o acción prolongada que estaba ocurriendo ('I was walking home...').\n" +
-              "• El Pasado Simple señala una acción puntual que sucedió en ese momento o interrumpió la actividad ('...when it started to rain').\n" +
-              "• 'While' (mientras) suele ir con pasado continuo; 'when' (cuando) aparece con frecuencia antes del pasado simple.",
+              "Al narrar sucesos en pasado, el Pasado Continuo muestra la acción en curso y el Pasado Simple señala un evento puntual.\n\n" +
+              "• 'While' suele acompañar a la acción en desarrollo; 'when' suele vincularse con el evento que ocurre o interrumpe.",
+            tablas: [
+              {
+                titulo: "Past Continuous vs. Past Simple",
+                encabezados: ["Tense", "Role in Narrative", "Connector"],
+                filas: [
+                  ["Past Continuous", "Ongoing background action", "Often with while"],
+                  ["Past Simple", "Completed or interrupting action", "Often with when"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I was walking to school when I saw my best friend.", es: "Estaba caminando a la escuela cuando vi a mi mejor amigo." },
               { en: "While we were studying, the lights went out.", es: "Mientras estábamos estudiando, se fue la luz." },
@@ -475,46 +524,46 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa: 'I was doing my homework when the phone ___.'",
+                pregunta: "I was doing my homework when the phone ___.",
                 opciones: ["was ringing", "rang", "ring"],
                 correcta: 1,
-                porqueError: "El evento puntual que interrumpe la acción en progreso va en pasado simple ('rang')."
+                porqueError: "El evento puntual que interrumpe la acción va en pasado simple ('rang')."
               },
               {
-                pregunta: "Completa: 'While we ___ to school, we met Sofía.'",
+                pregunta: "While we ___ to school, we met Sofía.",
                 opciones: ["were walking", "walk", "are walking"],
                 correcta: 0,
-                porqueError: "La acción prolongada en curso tras 'while' se expresa en pasado continuo ('were walking')."
+                porqueError: "La acción prolongada en curso tras 'while' va en pasado continuo ('were walking')."
               },
               {
-                pregunta: "¿Qué conector suele acompañar a la acción en desarrollo ('was/were + -ing')?",
+                pregunta: "Connector often used with an action in progress:",
                 opciones: ["While", "Yesterday", "Ago"],
                 correcta: 0,
-                porqueError: "'While' ('mientras') introduce comúnmente una acción en progreso."
+                porqueError: "'While' ('mientras') suele introducir una acción en progreso."
               },
               {
-                pregunta: "Elige la combinación correcta de tiempos en la anécdota:",
+                pregunta: "Choose the correct tense combination:",
                 opciones: [
                   "She was sleeping when her alarm went off.",
                   "She slept when her alarm was going off.",
                   "She sleeping when her alarm go off."
                 ],
                 correcta: 0,
-                porqueError: "La acción en curso es 'was sleeping' y el evento puntual que ocurre es 'went off'."
+                porqueError: "La acción en curso es 'was sleeping' y el evento puntual es 'went off'."
               },
               {
-                pregunta: "Completa: 'They were talking when the bell ___.'",
+                pregunta: "They were talking when the bell ___.",
                 opciones: ["ringed", "rang", "was ring"],
                 correcta: 1,
                 porqueError: "El pasado simple irregular de 'ring' es 'rang'."
               }
-            ], "Pasado simple vs continuo"),
+            ]),
             resumenUnidad:
-              "Contrastaste Pasado Continuo y Pasado Simple con 'when' y 'while' para narrar experiencias y anécdotas con claridad.",
+              "You contrasted past continuous and past simple with when and while to tell clear stories.",
             puntosClave: [
-              "Pasado continuo: contexto o acción en desarrollo ('was/were + verb-ing').",
-              "Pasado simple: acción puntual o evento que interrumpe.",
-              "'While' suele introducir el pasado continuo; 'when' suele vincularse con el evento."
+              "Past continuous sets ongoing actions; past simple marks events.",
+              "While commonly pairs with continuous actions.",
+              "When commonly introduces the event or moment."
             ]
           }
         ]
@@ -528,18 +577,27 @@
         contenidos: [
           {
             id: "s3_p8_c1",
-            titulo: "Narración de anécdotas y experiencias compartidas",
-            resumenCorto: "Estructura de relato en pasado combinando escenarios, acciones y cierre.",
+            titulo: "Sharing Past Stories & Experiences",
+            resumenCorto: "Structuring a past narrative with setting, events, interruptions, and reflection.",
             subcontenidos: [
-              "Escenario y estado inicial con was / were y marcadores de tiempo",
-              "Acciones principales con verbos regulares e irregulares en pasado simple",
-              "Detalles en progreso y cierre con when / while y reflexión"
+              "Setting & states with was / were and time markers",
+              "Main actions with regular and irregular past simple",
+              "Ongoing context with when / while and closing reflection"
             ],
             explicacion:
-              "Para compartir una experiencia en inglés de forma ordenada:\n\n" +
-              "1. Sitúa el momento y el lugar ('Last month, we were at...', 'It was a memorable day').\n" +
-              "2. Narra los hechos principales usando pasado simple regular e irregular ('visited', 'went', 'took').\n" +
-              "3. Añade contexto con pasado continuo ('was raining', 'were laughing') y cierra compartiendo cómo te sentiste.",
+              "Integra las estructuras del Semestre 3 para relatar una experiencia personal de forma ordenada.\n\n" +
+              "• Establece el contexto ('was/were'), narra los hechos ('went', 'worked') y añade detalles en progreso ('was/were + -ing').",
+            tablas: [
+              {
+                titulo: "Narrative Structure",
+                encabezados: ["Stage", "Example"],
+                filas: [
+                  ["Setting", "Last month, we were at the lab."],
+                  ["Action & Context", "While we were testing, the power went out."],
+                  ["Closing", "It was a memorable experience."]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "Last semester, we were in a school project team and we worked very hard.", es: "El semestre pasado estuvimos en un equipo de proyecto escolar y trabajamos mucho." },
               { en: "While we were preparing the slides, our computer suddenly restarted.", es: "Mientras estábamos preparando las diapositivas, nuestra computadora se reinició de repente." },
@@ -548,50 +606,50 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Elige el relato que combina correctamente pasado simple, continuo y negación:",
+                pregunta: "Choose the sentence combining past continuous, past simple, and negative past:",
                 opciones: [
                   "We were walking home when it started to rain, and we didn't have an umbrella.",
                   "We was walking home when it start to rain, and we didn't had an umbrella.",
                   "We walking home when it was start to rain, and we not have an umbrella."
                 ],
                 correcta: 0,
-                porqueError: "Usa 'We were walking' (pasado continuo), 'started' (pasado simple) y 'didn't have' (negativo con verbo base)."
+                porqueError: "Combina 'were walking' (continuo), 'started' (pasado simple) y 'didn't have' (negativo con verbo base)."
               },
               {
-                pregunta: "Completa: 'Last year, I ___ to a new city and ___ many new people.'",
+                pregunta: "Last year, I ___ to a new city and ___ many new people.",
                 opciones: ["moved / met", "move / meet", "was move / meeting"],
                 correcta: 0,
-                porqueError: "'Last year' exige pasado simple en ambos verbos: 'moved' (regular) y 'met' (irregular de meet)."
+                porqueError: "'Last year' exige pasado simple: 'moved' (regular) y 'met' (irregular)."
               },
               {
-                pregunta: "Completa: '___ you enjoy the school trip last week? — Yes, I ___.'",
+                pregunta: "___ you enjoy the school trip last week? — Yes, I ___.",
                 opciones: ["Did / did", "Do / do", "Were / was"],
                 correcta: 0,
-                porqueError: "Para preguntar y responder brevemente sobre disfrutar una acción pasada se usa 'Did' y 'did'."
+                porqueError: "Para preguntar y responder sobre una acción pasada se usa 'Did' y 'did'."
               },
               {
-                pregunta: "Completa: 'The students ___ excited because the event ___ successful.'",
+                pregunta: "The students ___ excited because the event ___ successful.",
                 opciones: ["were / was", "was / were", "are / is"],
                 correcta: 0,
-                porqueError: "'The students' es plural ('were') y 'the event' es singular ('was'), ambos en pasado."
+                porqueError: "'The students' es plural ('were') y 'the event' es singular ('was') en pasado."
               },
               {
-                pregunta: "¿Cuál frase cierra adecuadamente una anécdota compartida?",
+                pregunta: "Choose an appropriate closing sentence:",
                 opciones: [
                   "That memory is still very special to me.",
                   "That memory are still very special to I.",
                   "That memory were still tomorrow."
                 ],
                 correcta: 0,
-                porqueError: "Conecta el pasado vivido con el presente de forma gramaticalmente correcta y natural."
+                porqueError: "Conecta la experiencia pasada con el presente de forma gramaticalmente correcta."
               }
-            ], "Experiencias pasadas"),
+            ]),
             resumenUnidad:
-              "Integramos el pasado del verbo To Be, marcadores temporales, pasado simple y pasado continuo para narrar experiencias y compartir historias.",
+              "You integrated past To Be, time markers, past simple, and past continuous to share personal stories.",
             puntosClave: [
-              "Usa 'was/were' para estados y ubicaciones en pasado.",
-              "Distingue entre verbos regulares (-ed) e irregulares en pasado simple.",
-              "Combina pasado continuo y pasado simple para dar dinamismo a tus relatos."
+              "Use was/were for past states and locations.",
+              "Distinguish regular (-ed) and irregular past verbs.",
+              "Combine past continuous and past simple for clear storytelling."
             ]
           }
         ]
