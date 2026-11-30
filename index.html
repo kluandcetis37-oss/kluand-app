@@ -541,18 +541,24 @@
 
     const NON_STUDY_ROUTES = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad', 'temas', 'perfil'];
 
-    function syncStudyHistory(route, forcePush = false) {
-      if (NON_STUDY_ROUTES.includes(route)) return;
-
+    function ensureStudyStack() {
       if (!Array.isArray(state.studyStack) || state.studyStack.length === 0) {
         state.studyStack = ['temas'];
         state.studyIndex = 0;
       }
+      if (typeof state.studyIndex !== 'number' || state.studyIndex < 0 || state.studyIndex >= state.studyStack.length) {
+        state.studyIndex = state.studyStack.length - 1;
+      }
+    }
 
-      const currentAtIndex = state.studyStack[state.studyIndex];
-      if (currentAtIndex === route && !forcePush) return;
+    function recordStudyRoute(route, pushNew = false) {
+      if (NON_STUDY_ROUTES.includes(route)) return;
+      ensureStudyStack();
 
-      if (forcePush) {
+      const currentEntry = state.studyStack[state.studyIndex];
+      if (currentEntry === route && !pushNew) return;
+
+      if (pushNew) {
         state.studyStack = state.studyStack.slice(0, state.studyIndex + 1);
         state.studyStack.push(route);
         state.studyIndex = state.studyStack.length - 1;
@@ -587,14 +593,13 @@
       state.route = route;
 
       if (route === 'temas') {
-        if (!Array.isArray(state.studyStack) || state.studyStack.length === 0) {
-          state.studyStack = ['temas'];
-        } else if (!state.studyStack.includes('temas')) {
+        ensureStudyStack();
+        if (!state.studyStack.includes('temas')) {
           state.studyStack.unshift('temas');
         }
         state.studyIndex = state.studyStack.indexOf('temas');
       } else if (!NON_STUDY_ROUTES.includes(route)) {
-        syncStudyHistory(route, Boolean(isStudy));
+        recordStudyRoute(route, Boolean(isStudy));
       }
 
       if (window.location.hash !== '#/' + route) {
@@ -609,8 +614,12 @@
       const h = window.location.hash.replace('#/', '') || 'inicio';
       if (h !== state.route) {
         state.route = h;
-        if (!NON_STUDY_ROUTES.includes(h)) {
-          syncStudyHistory(h, false);
+        if (h === 'temas') {
+          ensureStudyStack();
+          const temasIdx = state.studyStack.indexOf('temas');
+          if (temasIdx !== -1) state.studyIndex = temasIdx;
+        } else if (!NON_STUDY_ROUTES.includes(h)) {
+          recordStudyRoute(h, false);
         }
         saveState();
         render();
@@ -685,7 +694,8 @@
 
       let topBarHtml = '';
       if (isStudyView) {
-        syncStudyHistory(state.route, false);
+        recordStudyRoute(state.route, false);
+        ensureStudyStack();
         const canBack = state.studyIndex > 0;
         const canForward = state.studyIndex < state.studyStack.length - 1;
         topBarHtml = `
@@ -878,6 +888,7 @@
     }
 
     function studyBack() {
+      ensureStudyStack();
       if (state.studyIndex > 0) {
         state.scrollPositions[state.route] = window.scrollY;
         state.studyIndex--;
@@ -892,6 +903,7 @@
     }
 
     function studyForward() {
+      ensureStudyStack();
       if (state.studyIndex < state.studyStack.length - 1) {
         state.scrollPositions[state.route] = window.scrollY;
         state.studyIndex++;
