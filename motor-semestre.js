@@ -119,6 +119,31 @@ window.KluandMotor = {
     return mapa[semKey] || null;
   },
 
+  renderTablas(tablas, paleta) {
+    if (!Array.isArray(tablas) || tablas.length === 0) return '';
+    return tablas.map(t => {
+      const ths = (t.encabezados || []).map(h =>
+        `<th style="padding:10px 12px; background:${paleta.badgeBg}; color:${paleta.badgeText}; border:1px solid #cbd5e1; text-align:left; font-size:0.88em;">${h}</th>`
+      ).join('');
+      const trs = (t.filas || []).map(fila => {
+        const tds = fila.map(celda =>
+          `<td style="padding:9px 12px; border:1px solid #e2e8f0; color:#1e293b; font-size:0.9em;">${celda}</td>`
+        ).join('');
+        return `<tr>${tds}</tr>`;
+      }).join('');
+
+      return `
+        <div style="margin:14px 0; overflow-x:auto;">
+          ${t.titulo ? `<div style="font-weight:800; color:#0f172a; font-size:0.95em; margin-bottom:6px;">${t.titulo}</div>` : ''}
+          <table style="width:100%; border-collapse:collapse; background:#ffffff; border-radius:12px; overflow:hidden;">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      `;
+    }).join('');
+  },
+
   renderModulo(semKey, paleta) {
     const mod = this.obtenerModulo(semKey);
     if (!mod) {
@@ -169,7 +194,7 @@ window.KluandMotor = {
 
     return `
       <div class="card" style="margin-bottom:20px; border-radius:24px; background:${paleta.gradiente}; color:#ffffff; border:none; border-bottom:6px solid ${paleta.sombra}; padding:22px;">
-        <button type="button" style="background:rgba(255,255,255,0.22); color:#ffffff; border:2px solid rgba(255,255,255,0.45); border-radius:12px; padding:7px 14px; font-weight:700; cursor:pointer;" onclick="navigate('temas')">← Menú principal (Semestres)</button>
+        <button type="button" style="background:rgba(255,255,255,0.22); color:#ffffff; border:2px solid rgba(255,255,255,0.45); border-radius:12px; padding:7px 14px; font-weight:700; cursor:pointer;" onclick="navigate('temas')">← Menú principal</button>
         <h2 style="margin:14px 0 6px; font-size:1.38em; color:#ffffff;">${mod.titulo}</h2>
         <p style="margin:0 0 14px; opacity:0.95; font-size:0.94em;">Selecciona uno de los 8 propósitos formativos para ver sus contenidos y subcontenidos.</p>
         <div style="background:rgba(255,255,255,0.28); border-radius:999px; height:15px; overflow:hidden; padding:2px;">
@@ -193,11 +218,11 @@ window.KluandMotor = {
           <h3 style="margin:0 0 8px; font-size:1.15em; color:#0f172a;">${c.titulo}</h3>
           <p style="margin:0 0 10px; color:#475569; font-size:0.94em;">${c.resumenCorto || ''}</p>
           <div style="background:#f8fafc; border-radius:14px; padding:12px 14px; margin-bottom:14px; border:1px solid #e2e8f0;">
-            <div style="font-weight:800; font-size:0.88em; color:#0f172a; margin-bottom:6px;">Subcontenidos incluidos:</div>
+            <div style="font-weight:800; font-size:0.88em; color:#0f172a; margin-bottom:6px;">Subcontenidos:</div>
             <ul style="margin:0; padding-left:18px;">${subItems}</ul>
           </div>
           <button type="button" class="btn btn-primary" onclick="window.KluandMotor.irATema('${semKey}', '${c.id}')">
-            Abrir tema: Explicación, 20 ejercicios y Resumen →
+            Abrir tema →
           </button>
         </div>
       `;
@@ -206,10 +231,10 @@ window.KluandMotor = {
     return `
       <div class="card" style="margin-bottom:18px; border-radius:24px; background:${paleta.gradiente}; color:#ffffff; border:none; border-bottom:6px solid ${paleta.sombra}; padding:22px;">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" style="background:rgba(255,255,255,0.22); color:#ffffff; border:2px solid rgba(255,255,255,0.45); border-radius:12px; padding:7px 14px; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.volverMenuSemestre('${semKey}')">← 8 Propósitos del semestre</button>
+          <button type="button" style="background:rgba(255,255,255,0.22); color:#ffffff; border:2px solid rgba(255,255,255,0.45); border-radius:12px; padding:7px 14px; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.volverMenuSemestre('${semKey}')">← Propósitos</button>
           <button type="button" style="background:rgba(255,255,255,0.16); color:#ffffff; border:2px solid rgba(255,255,255,0.35); border-radius:12px; padding:7px 14px; font-weight:700; cursor:pointer;" onclick="navigate('temas')">🏠 Menú principal</button>
         </div>
-        <h2 style="margin:14px 0 6px; font-size:1.35em; color:#ffffff;">${prop.icono || '📘'} Propósito ${prop.num}: ${prop.titulo}</h2>
+        <h2 style="margin:14px 0 6px; font-size:1.35em; color:#ffffff;">${prop.icono || '📘'} ${prop.num}. ${prop.titulo}</h2>
         <p style="margin:0; opacity:0.95; font-size:0.94em;">${prop.descripcion}</p>
       </div>
       ${tarjetasContenidos}
@@ -223,40 +248,42 @@ window.KluandMotor = {
     const barraPasos = `
       <div class="card" style="padding:14px 18px; margin-bottom:16px; border-radius:18px;">
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-          <button type="button" style="background:#f1f5f9; color:#0f172a; border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 12px; font-size:0.85em; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.irAProposito('${semKey}', '${prop.id}')">← Propósito ${prop.num}</button>
+          <button type="button" style="background:#f1f5f9; color:#0f172a; border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 12px; font-size:0.85em; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.irAProposito('${semKey}', '${prop.id}')">← Propósito formativo</button>
           <button type="button" style="background:#f1f5f9; color:#0f172a; border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 12px; font-size:0.85em; font-weight:700; cursor:pointer;" onclick="navigate('temas')">🏠 Menú principal</button>
         </div>
         <div style="display:flex; justify-content:space-between; gap:6px; font-size:0.84em; font-weight:800; flex-wrap:wrap;">
-          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'leccion' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'leccion' ? paleta.badgeText : '#64748b'};">1. Explicación y ejemplos</span>
-          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'ejercicios' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'ejercicios' ? paleta.badgeText : '#64748b'};">2. 20 Ejercicios</span>
-          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'resumen' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'resumen' ? paleta.badgeText : '#64748b'};">3. Resumen y claves</span>
+          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'leccion' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'leccion' ? paleta.badgeText : '#64748b'};">Lesson & Examples</span>
+          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'ejercicios' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'ejercicios' ? paleta.badgeText : '#64748b'};">Exercises</span>
+          <span style="padding:6px 10px; border-radius:10px; background:${paso === 'resumen' ? paleta.badgeBg : '#f1f5f9'}; color:${paso === 'resumen' ? paleta.badgeText : '#64748b'};">Summary & Key Points</span>
         </div>
       </div>
     `;
 
     if (paso === 'leccion') {
+      const tablasHtml = this.renderTablas(tema.tablas, paleta);
       const ejemplosHtml = (tema.ejemplos || []).map((ej, i) => `
         <div style="margin:12px 0; padding:14px 16px; background:#f8fafc; border:1.5px solid #e2e8f0; border-left:5px solid ${paleta.acento}; border-radius:14px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-            <strong style="color:#0f172a; font-size:1em;">${i + 1}. 🇺🇸 ${ej.en}</strong>
-            <button type="button" style="background:#58cc02; color:#fff; border:none; border-bottom:3px solid #46a302; border-radius:10px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.hablar('${ej.en.replace(/'/g, "\\'")}')">🔊 Escuchar</button>
+            <strong style="color:#0f172a; font-size:1em;">${i + 1}. ${ej.en}</strong>
+            <button type="button" style="background:#58cc02; color:#fff; border:none; border-bottom:3px solid #46a302; border-radius:10px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer;" onclick="window.KluandMotor.hablar('${ej.en.replace(/'/g, "\\'")}')">🔊 Listen</button>
           </div>
-          <div style="color:#475569; font-size:0.93em; margin-top:6px;">🇲🇽 ${ej.es}</div>
+          <div style="color:#475569; font-size:0.93em; margin-top:6px;">${ej.es}</div>
         </div>
       `).join('');
 
       return `
         ${barraPasos}
         <div class="card" style="padding:22px; margin-bottom:18px;">
-          <div style="font-size:12px; font-weight:800; color:${paleta.acento};">PROPÓSITO ${prop.num} · EXPLICACIÓN DETALLADA</div>
-          <h2 style="margin:6px 0 12px; color:#0f172a;">${tema.titulo}</h2>
-          <p style="color:#334155; line-height:1.65; white-space:pre-line; margin:0 0 18px;">${tema.explicacion}</p>
+          <h2 style="margin:0 0 12px; color:#0f172a;">${tema.tituloEn || tema.titulo}</h2>
+          <p style="color:#334155; line-height:1.65; white-space:pre-line; margin:0 0 14px;">${tema.explicacion}</p>
 
-          <h3 style="margin:0 0 8px; color:#0f172a; font-size:1.1em;">🗣️ Ejemplos en inglés, español y audio</h3>
+          ${tablasHtml}
+
+          <h3 style="margin:18px 0 8px; color:#0f172a; font-size:1.1em;">Examples</h3>
           ${ejemplosHtml}
 
           <button type="button" class="btn btn-primary" style="margin-top:18px;" onclick="window.KluandMotor.cambiarPaso('${semKey}', 'ejercicios')">
-            Avanzar a los 20 ejercicios del tema →
+            Exercises →
           </button>
         </div>
       `;
@@ -302,21 +329,21 @@ window.KluandMotor = {
         if (esError) {
           retroHtml = `
             <div style="margin-top:10px; padding:12px; background:#fef2f2; border:1.5px solid #fca5a5; border-left:5px solid #ef4444; border-radius:12px; color:#7f1d1d; font-size:0.9em;">
-              <div><strong>❌ Respuesta incorrecta.</strong> Correcta: <strong>${letras[ej.correcta]}. ${ej.opciones[ej.correcta]}</strong></div>
+              <div><strong>Incorrect.</strong> Correct answer: <strong>${letras[ej.correcta]}. ${ej.opciones[ej.correcta]}</strong></div>
               <div style="margin-top:4px;"><strong>¿Por qué?</strong> ${ej.porqueError}</div>
             </div>
           `;
         } else if (esAcierto) {
           retroHtml = `
             <div style="margin-top:10px; padding:10px 12px; background:#f0fdf4; border:1.5px solid #86efac; border-left:5px solid #22c55e; border-radius:12px; color:#14532d; font-size:0.9em;">
-              <strong>✅ ¡Correcto!</strong> ${ej.porqueError || ''}
+              <strong>Correct!</strong> ${ej.porqueError || ''}
             </div>
           `;
         }
 
         return `
           <div style="margin:14px 0; padding:16px; background:#f8fafc; border-radius:16px; border:1.5px solid #e2e8f0;">
-            <div style="font-weight:800; color:#0f172a; margin-bottom:8px;">Ejercicio ${idx + 1} de ${ejercicios.length}: ${ej.pregunta}</div>
+            <div style="font-weight:800; color:#0f172a; margin-bottom:8px;">${idx + 1}. ${ej.pregunta}</div>
             ${opcionesHtml}
             ${retroHtml}
           </div>
@@ -327,18 +354,18 @@ window.KluandMotor = {
         ${barraPasos}
         <div class="card" style="padding:22px; margin-bottom:18px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <h2 style="margin:0; color:#0f172a; font-size:1.25em;">✍️ 20 Ejercicios — ${tema.titulo}</h2>
+            <h2 style="margin:0; color:#0f172a; font-size:1.25em;">Exercises</h2>
             <span style="background:${paleta.badgeBg}; color:${paleta.badgeText}; padding:6px 12px; border-radius:999px; font-weight:800; font-size:0.85em;">
-              Aciertos: ${correctos} / ${ejercicios.length} (Respondidos: ${respondidos}/${ejercicios.length})
+              Score: ${correctos}/${ejercicios.length} (${respondidos}/${ejercicios.length})
             </span>
           </div>
-          <p style="color:#475569; font-size:0.92em; margin:0 0 12px;">Selecciona una opción en cada ejercicio. Si te equivocas, verás la razón del error y la respuesta correcta.</p>
+          <p style="color:#475569; font-size:0.92em; margin:0 0 12px;">Choose the best option for each item.</p>
 
           ${itemsHtml}
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="window.KluandMotor.cambiarPaso('${semKey}', 'leccion')">← Volver a la explicación</button>
-            <button type="button" class="btn btn-primary" style="flex:1;" onclick="window.KluandMotor.cambiarPaso('${semKey}', 'resumen')">Avanzar al Resumen y puntos clave →</button>
+            <button type="button" class="btn btn-secondary" style="flex:1;" onclick="window.KluandMotor.cambiarPaso('${semKey}', 'leccion')">← Lesson</button>
+            <button type="button" class="btn btn-primary" style="flex:1;" onclick="window.KluandMotor.cambiarPaso('${semKey}', 'resumen')">Summary & Key Points →</button>
           </div>
         </div>
       `;
@@ -349,17 +376,16 @@ window.KluandMotor = {
     return `
       ${barraPasos}
       <div class="card" style="padding:22px; margin-bottom:18px;">
-        <div style="font-size:12px; font-weight:800; color:${paleta.acento};">RESUMEN DE LA UNIDAD</div>
-        <h2 style="margin:6px 0 12px; color:#0f172a;">📌 Resumen y puntos clave — ${tema.titulo}</h2>
+        <h2 style="margin:0 0 12px; color:#0f172a;">Summary & Key Points</h2>
         <p style="color:#334155; line-height:1.65; margin:0 0 16px;">${tema.resumenUnidad}</p>
 
         <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:16px; padding:16px; margin-bottom:18px;">
-          <div style="font-weight:800; color:#0f172a; margin-bottom:8px;">⭐ Puntos clave para recordar:</div>
+          <div style="font-weight:800; color:#0f172a; margin-bottom:8px;">Key points:</div>
           <ul style="margin:0; padding-left:20px;">${puntosHtml}</ul>
         </div>
 
         <button type="button" class="btn btn-primary" onclick="window.KluandMotor.irAProposito('${semKey}', '${prop.id}')">
-          Regresar al propósito formativo (${prop.num}. ${prop.titulo})
+          Regresar al propósito formativo
         </button>
         <button type="button" class="btn btn-secondary" onclick="navigate('temas')">
           Regresar al menú principal
