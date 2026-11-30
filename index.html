@@ -697,12 +697,10 @@
         recordStudyRoute(state.route, false);
         ensureStudyStack();
         const canBack = state.studyIndex > 0;
-        const canForward = state.studyIndex < state.studyStack.length - 1;
         topBarHtml = `
           <div class="study-topbar">
             <button type="button" ${!canBack ? 'disabled' : ''} onclick="studyBack()">⬅️ Atrás</button>
             <button type="button" onclick="navigate('temas')">📚 Temas</button>
-            <button type="button" ${!canForward ? 'disabled' : ''} onclick="studyForward()">Adelante ➡️</button>
           </div>
         `;
       }
@@ -892,21 +890,6 @@
       if (state.studyIndex > 0) {
         state.scrollPositions[state.route] = window.scrollY;
         state.studyIndex--;
-        state.route = state.studyStack[state.studyIndex];
-        if (window.location.hash !== '#/' + state.route) {
-          window.location.hash = '#/' + state.route;
-        }
-        saveState();
-        render();
-        window.scrollTo(0, state.scrollPositions[state.route] || 0);
-      }
-    }
-
-    function studyForward() {
-      ensureStudyStack();
-      if (state.studyIndex < state.studyStack.length - 1) {
-        state.scrollPositions[state.route] = window.scrollY;
-        state.studyIndex++;
         state.route = state.studyStack[state.studyIndex];
         if (window.location.hash !== '#/' + state.route) {
           window.location.hash = '#/' + state.route;
