@@ -521,8 +521,8 @@
       currentUserEmail: null,
       route: 'inicio',
       tabHistory: ['inicio'],
-      studyStack: ['temas'],
-      studyIndex: 0,
+      studyStack: [],
+      studyIndex: -1,
       scrollPositions: {},
       progress: {
         s1: {}, s2: {}, s3: {}, s4: {}, s5: {}
@@ -534,45 +534,22 @@
     let state = Object.assign({}, defaultState, parsedSaved);
     state.progress = Object.assign({ s1: {}, s2: {}, s3: {}, s4: {}, s5: {} }, parsedSaved.progress || {});
     state.scrollPositions = Object.assign({}, parsedSaved.scrollPositions || {});
-    if (!Array.isArray(state.studyStack) || state.studyStack.length === 0) {
-      state.studyStack = ['temas'];
-      state.studyIndex = 0;
-    }
+    if (!Array.isArray(state.studyStack)) state.studyStack = [];
+    if (typeof state.studyIndex !== 'number') state.studyIndex = -1;
 
     const NON_STUDY_ROUTES = ['inicio', 'login', 'registro', 'recuperar', 'terminos', 'privacidad', 'temas', 'perfil'];
+    let isManualNav = false;
 
-    function ensureStudyStack() {
-      if (!Array.isArray(state.studyStack) || state.studyStack.length === 0) {
-        state.studyStack = ['temas'];
-        state.studyIndex = 0;
-      }
-      if (typeof state.studyIndex !== 'number' || state.studyIndex < 0 || state.studyIndex >= state.studyStack.length) {
-        state.studyIndex = state.studyStack.length - 1;
-      }
-    }
-
-    function recordStudyRoute(route, pushNew = false) {
+    function pushStudyRoute(route) {
       if (NON_STUDY_ROUTES.includes(route)) return;
-      ensureStudyStack();
+      if (!Array.isArray(state.studyStack)) state.studyStack = [];
+      if (typeof state.studyIndex !== 'number' || state.studyIndex < -1) state.studyIndex = -1;
 
-      const currentEntry = state.studyStack[state.studyIndex];
-      if (currentEntry === route && !pushNew) return;
+      if (state.studyStack[state.studyIndex] === route) return;
 
-      if (pushNew) {
-        state.studyStack = state.studyStack.slice(0, state.studyIndex + 1);
-        state.studyStack.push(route);
-        state.studyIndex = state.studyStack.length - 1;
-        return;
-      }
-
-      const existingIdx = state.studyStack.indexOf(route);
-      if (existingIdx !== -1) {
-        state.studyIndex = existingIdx;
-      } else {
-        state.studyStack = state.studyStack.slice(0, state.studyIndex + 1);
-        state.studyStack.push(route);
-        state.studyIndex = state.studyStack.length - 1;
-      }
+      state.studyStack = state.studyStack.slice(0, state.studyIndex + 1);
+      state.studyStack.push(route);
+      state.studyIndex = state.studyStack.length - 1;
     }
 
     function saveState() {
@@ -592,34 +569,26 @@
       state.scrollPositions[state.route] = window.scrollY;
       state.route = route;
 
-      if (route === 'temas') {
-        ensureStudyStack();
-        if (!state.studyStack.includes('temas')) {
-          state.studyStack.unshift('temas');
-        }
-        state.studyIndex = state.studyStack.indexOf('temas');
-      } else if (!NON_STUDY_ROUTES.includes(route)) {
-        recordStudyRoute(route, Boolean(isStudy));
+      if (isStudy || !NON_STUDY_ROUTES.includes(route)) {
+        pushStudyRoute(route);
       }
 
-      if (window.location.hash !== '#/' + route) {
-        window.location.hash = '#/' + route;
-      }
+      isManualNav = true;
+      window.location.hash = '#/' + route;
+      setTimeout(() => { isManualNav = false; }, 50);
+
       saveState();
       render();
       window.scrollTo(0, state.scrollPositions[route] || 0);
     }
 
     window.addEventListener('hashchange', () => {
+      if (isManualNav) return;
       const h = window.location.hash.replace('#/', '') || 'inicio';
       if (h !== state.route) {
         state.route = h;
-        if (h === 'temas') {
-          ensureStudyStack();
-          const temasIdx = state.studyStack.indexOf('temas');
-          if (temasIdx !== -1) state.studyIndex = temasIdx;
-        } else if (!NON_STUDY_ROUTES.includes(h)) {
-          recordStudyRoute(h, false);
+        if (!NON_STUDY_ROUTES.includes(h)) {
+          pushStudyRoute(h);
         }
         saveState();
         render();
@@ -694,8 +663,9 @@
 
       let topBarHtml = '';
       if (isStudyView) {
-        recordStudyRoute(state.route, false);
-        ensureStudyStack();
+        if (state.studyStack[state.studyIndex] !== state.route) {
+          pushStudyRoute(state.route);
+        }
         const canBack = state.studyIndex > 0;
         const canForward = state.studyIndex < state.studyStack.length - 1;
         topBarHtml = `
@@ -888,14 +858,13 @@
     }
 
     function studyBack() {
-      ensureStudyStack();
       if (state.studyIndex > 0) {
         state.scrollPositions[state.route] = window.scrollY;
         state.studyIndex--;
         state.route = state.studyStack[state.studyIndex];
-        if (window.location.hash !== '#/' + state.route) {
-          window.location.hash = '#/' + state.route;
-        }
+        isManualNav = true;
+        window.location.hash = '#/' + state.route;
+        setTimeout(() => { isManualNav = false; }, 50);
         saveState();
         render();
         window.scrollTo(0, state.scrollPositions[state.route] || 0);
@@ -903,14 +872,13 @@
     }
 
     function studyForward() {
-      ensureStudyStack();
       if (state.studyIndex < state.studyStack.length - 1) {
         state.scrollPositions[state.route] = window.scrollY;
         state.studyIndex++;
         state.route = state.studyStack[state.studyIndex];
-        if (window.location.hash !== '#/' + state.route) {
-          window.location.hash = '#/' + state.route;
-        }
+        isManualNav = true;
+        window.location.hash = '#/' + state.route;
+        setTimeout(() => { isManualNav = false; }, 50);
         saveState();
         render();
         window.scrollTo(0, state.scrollPositions[state.route] || 0);
