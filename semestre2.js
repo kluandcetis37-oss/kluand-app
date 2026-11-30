@@ -1,29 +1,15 @@
 (function () {
-  function generar20Ejercicios(baseEjercicios, temaEtiqueta) {
+  function generar20Ejercicios(baseEjercicios) {
     const lista = [];
-    const total = 20;
-
-    for (let i = 0; i < total; i++) {
+    for (let i = 0; i < 20; i++) {
       const base = baseEjercicios[i % baseEjercicios.length];
-      const vuelta = Math.floor(i / baseEjercicios.length);
-
-      if (vuelta === 0) {
-        lista.push({
-          pregunta: base.pregunta,
-          opciones: [...base.opciones],
-          correcta: base.correcta,
-          porqueError: base.porqueError
-        });
-      } else {
-        lista.push({
-          pregunta: `[Ejercicio ${i + 1} · ${temaEtiqueta}] ${base.pregunta}`,
-          opciones: [...base.opciones],
-          correcta: base.correcta,
-          porqueError: `${base.porqueError} Respuesta correcta: ${base.opciones[base.correcta]}.`
-        });
-      }
+      lista.push({
+        pregunta: base.pregunta,
+        opciones: [...base.opciones],
+        correcta: base.correcta,
+        porqueError: base.porqueError
+      });
     }
-
     return lista;
   }
 
@@ -36,23 +22,31 @@
         num: 1,
         icono: "📍",
         titulo: "Preposiciones de lugar y existencia (There is / There are)",
-        descripcion: "Describe espacios, objetos y lugares usando 'there is', 'there are' y preposiciones espaciales.",
+        descripcion: "Describe lugares, espacios escolares y objetos presentes usando 'there is', 'there are' y preposiciones espaciales.",
         contenidos: [
           {
             id: "s2_p1_c1",
-            titulo: "There is / There are y preposiciones de lugar",
-            resumenCorto: "Existencia en singular y plural, formas negativas/interrogativas y ubicación espacial.",
+            titulo: "There Is / There Are & Prepositions of Place",
+            resumenCorto: "Singular and plural existence, negative/interrogative forms, and location prepositions.",
             subcontenidos: [
-              "There is (singular) / There are (plural) en afirmativo, negativo y pregunta",
-              "Preposiciones: in, on, under, next to, behind, in front of, between",
-              "Descripción de tu salón, casa o comunidad"
+              "There is (singular) / There are (plural) in affirmative, negative & question",
+              "Prepositions: in, on, under, next to, behind, in front of, between",
+              "Describing classroom, home, and community spaces"
             ],
             explicacion:
-              "Para indicar que algo existe o se encuentra en un lugar usamos 'there is' y 'there are':\n\n" +
-              "• Usa 'There is' ('There's') con sustantivos singulares o incontables ('There is a computer on the desk').\n" +
-              "• Usa 'There are' con sustantivos plurales ('There are thirty students in the room').\n" +
-              "• En negativo: 'There isn't' / 'There aren't'. En pregunta: 'Is there...?' / 'Are there...?'.\n" +
-              "• Las preposiciones ubican los objetos: 'in' (dentro de), 'on' (sobre/en superficie), 'under' (debajo de), 'next to' (junto a), 'between' (entre dos).",
+              "Para señalar la existencia o ubicación de algo en un lugar usamos 'there is' y 'there are'.\n\n" +
+              "• 'There is' ('There's') acompaña sustantivos singulares o incontables; 'There are' acompaña sustantivos plurales.\n" +
+              "• Las preposiciones precisan dónde se encuentra un objeto o persona ('in' dentro, 'on' sobre superficie, 'under' debajo, 'between' entre dos).",
+            tablas: [
+              {
+                titulo: "There Is / There Are Forms",
+                encabezados: ["Number", "Affirmative", "Negative", "Question"],
+                filas: [
+                  ["Singular", "There is ('There's)", "There isn't", "Is there...?"],
+                  ["Plural", "There are", "There aren't", "Are there...?"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "There is a whiteboard in front of the students.", es: "Hay un pizarrón frente a los estudiantes." },
               { en: "There are many trees next to the school garden.", es: "Hay muchos árboles junto al jardín de la escuela." },
@@ -61,42 +55,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa: '___ many books on the teacher's desk.'",
+                pregunta: "___ many books on the teacher's desk.",
                 opciones: ["There is", "There are", "Is there"],
                 correcta: 1,
                 porqueError: "'Many books' es plural, por lo que corresponde 'There are'."
               },
               {
-                pregunta: "Completa: '___ a clock on the classroom wall.'",
+                pregunta: "___ a clock on the classroom wall.",
                 opciones: ["There are", "Are there", "There is"],
                 correcta: 2,
                 porqueError: "'A clock' es singular, por lo tanto se usa 'There is'."
               },
               {
-                pregunta: "Si una lámpara está encima de la mesa tocando la superficie, ¿qué preposición usas?",
+                pregunta: "A lamp sits directly ___ the table surface.",
                 opciones: ["under", "on", "behind"],
                 correcta: 1,
-                porqueError: "'On' indica que algo está sobre una superficie; 'under' es debajo y 'behind' es detrás."
+                porqueError: "'On' indica estar sobre una superficie; 'under' es debajo y 'behind' es detrás."
               },
               {
-                pregunta: "Elige la pregunta correcta para preguntar por la existencia de una cafetería:",
-                opciones: ["There is a cafeteria here?", "Is there a cafeteria here?", "Are there a cafeteria here?"],
+                pregunta: "___ a cafeteria near the main gate?",
+                opciones: ["There is", "Is there", "Are there"],
                 correcta: 1,
-                porqueError: "En preguntas singulares con 'there is' se invierte el orden a 'Is there...?'."
+                porqueError: "En preguntas singulares con 'there is' se invierte a 'Is there...?'. "
               },
               {
-                pregunta: "Completa: 'The student sits ___ Ana and Luis.'",
+                pregunta: "The student sits ___ Ana and Luis.",
                 opciones: ["between", "in", "under"],
                 correcta: 0,
                 porqueError: "'Between' significa 'entre' dos personas o cosas."
               }
-            ], "There is/are y lugar"),
+            ]),
             resumenUnidad:
-              "Aprendiste a expresar existencia con 'there is' y 'there are' y a ubicar personas y objetos con preposiciones de lugar.",
+              "You expressed existence with 'there is' and 'there are' and located items using place prepositions.",
             puntosClave: [
-              "'There is' para singular; 'There are' para plural.",
-              "Invierte a 'Is there...?' o 'Are there...?' para preguntar.",
-              "Distingue 'in' (dentro), 'on' (sobre), 'under' (debajo) y 'between' (entre)."
+              "Use 'There is' for singular and 'There are' for plural.",
+              "Invert to 'Is there...?' or 'Are there...?' for questions.",
+              "Distinguish 'in', 'on', 'under', 'next to', and 'between'."
             ]
           }
         ]
@@ -106,23 +100,32 @@
         num: 2,
         icono: "🔄",
         titulo: "Presente simple: hábitos y rutinas (afirmativo)",
-        descripcion: "Describe actividades habituales, rutinas diarias y hechos generales aplicando la regla de la tercera persona.",
+        descripcion: "Describe actividades habituales, rutinas diarias y hechos generales aplicando la regla de tercera persona.",
         contenidos: [
           {
             id: "s2_p2_c1",
-            titulo: "Estructura afirmativa y regla de -s / -es / -ies",
-            resumenCorto: "Verbos base con I/you/we/they y terminaciones de tercera persona con he/she/it.",
+            titulo: "Simple Present — Affirmative & Third-Person Endings",
+            resumenCorto: "Base verbs with I/you/we/they and -s / -es / -ies endings with he/she/it.",
             subcontenidos: [
-              "I, You, We, They + verbo en forma base (study, play, work)",
-              "He, She, It + verbo con -s, -es o -ies (studies, watches, goes)",
-              "Rutinas escolares y personales cotidianas"
+              "I, You, We, They + base verb (study, play, work)",
+              "He, She, It + verb with -s, -es, or -ies (studies, watches, goes)",
+              "Daily routines and general facts"
             ],
             explicacion:
-              "El Presente Simple expresa hábitos, rutinas y verdades generales:\n\n" +
-              "• Con 'I', 'you', 'we' y 'they' el verbo va en su forma base ('I study every day').\n" +
-              "• Con 'he', 'she' e 'it' agregas '-s' a la mayoría de los verbos ('she reads').\n" +
-              "• Si el verbo termina en -o, -ch, -sh, -ss, -x agregas '-es' ('goes', 'watches').\n" +
-              "• Si termina en consonante + 'y', cambias la 'y' por '-ies' ('study -> studies').",
+              "El Presente Simple expresa hábitos, rutinas y verdades generales.\n\n" +
+              "• Con 'I', 'you', 'we' y 'they' el verbo va en forma base.\n" +
+              "• Con 'he', 'she' e 'it' se agrega '-s', '-es' (tras -o, -ch, -sh, -ss, -x) o '-ies' (consonante + 'y').",
+            tablas: [
+              {
+                titulo: "Third-Person Singular Rules (He / She / It)",
+                encabezados: ["Rule", "Base Verb", "He / She / It"],
+                filas: [
+                  ["General (+ -s)", "play / read", "plays / reads"],
+                  ["Ends in -o, -ch, -sh, -x, -ss (+ -es)", "go / watch / brush", "goes / watches / brushes"],
+                  ["Consonant + y -> -ies", "study / try", "studies / tries"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I wake up at six o'clock on weekdays.", es: "Me despierto a las seis en punto entre semana." },
               { en: "Andrea studies English and programming at CETIs 37.", es: "Andrea estudia inglés y programación en el CETIs 37." },
@@ -131,42 +134,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa: 'My brother ___ video games after homework.'",
+                pregunta: "My brother ___ video games after homework.",
                 opciones: ["play", "plays", "playes"],
                 correcta: 1,
-                porqueError: "'My brother' es tercera persona singular (he) y 'play' lleva vocal antes de 'y', por lo que solo agrega '-s' ('plays')."
+                porqueError: "'My brother' es tercera persona singular y 'play' tiene vocal antes de 'y', por lo que solo añade '-s'."
               },
               {
-                pregunta: "Completa: 'She ___ her teeth before going to bed.'",
+                pregunta: "She ___ her teeth before going to bed.",
                 opciones: ["brush", "brushs", "brushes"],
                 correcta: 2,
-                porqueError: "Los verbos terminados en -sh forman la tercera persona singular agregando '-es' ('brushes')."
+                porqueError: "Los verbos terminados en -sh añaden '-es' en tercera persona singular ('brushes')."
               },
               {
-                pregunta: "Completa: 'We ___ to school by bus every morning.'",
+                pregunta: "We ___ to school by bus every morning.",
                 opciones: ["goes", "go", "gos"],
                 correcta: 1,
-                porqueError: "Con 'We' (nosotros) el verbo permanece en forma base sin '-s' ('go')."
+                porqueError: "Con 'We' el verbo va en forma base sin '-s' ('go')."
               },
               {
-                pregunta: "¿Cuál es la forma correcta de 'study' con 'she'?",
+                pregunta: "Third-person form of 'study' with 'she':",
                 opciones: ["studys", "studyes", "studies"],
                 correcta: 2,
-                porqueError: "Consonante ('d') + 'y' cambia a '-ies' en tercera persona singular ('studies')."
+                porqueError: "Consonante + 'y' cambia a '-ies' ('studies')."
               },
               {
-                pregunta: "Elige la oración correcta en presente simple:",
+                pregunta: "Choose the correct simple present sentence:",
                 opciones: ["They likes music.", "He listens to music.", "I listens to music."],
                 correcta: 1,
                 porqueError: "'He' lleva 'listens'; 'They' e 'I' llevan el verbo base sin '-s'."
               }
-            ], "Presente simple afirmativo"),
+            ]),
             resumenUnidad:
-              "Dominaste el Presente Simple afirmativo para hablar de rutinas y aplicaste correctamente '-s', '-es' y '-ies' con 'he', 'she' e 'it'.",
+              "You used affirmative Simple Present for routines and applied -s, -es, and -ies rules with he, she, and it.",
             puntosClave: [
-              "Solo 'he', 'she', 'it' (y singulares equivalentes) agregan '-s / -es / -ies' en afirmativo.",
-              "Terminaciones en -ch, -sh, -x, -o, -ss agregan '-es'.",
-              "Consonante + 'y' se transforma en '-ies'."
+              "Only he, she, and it add -s / -es / -ies in affirmative sentences.",
+              "Add -es after -o, -ch, -sh, -x, and -ss.",
+              "Change consonant + y to -ies."
             ]
           }
         ]
@@ -176,22 +179,30 @@
         num: 3,
         icono: "🚫",
         titulo: "Presente simple: negativo, preguntas y respuestas cortas",
-        descripcion: "Usa los auxiliares 'do / don't' y 'does / doesn't' sin alterar el verbo principal.",
+        descripcion: "Usa los auxiliares 'do / don't' y 'does / doesn't' manteniendo el verbo principal en forma base.",
         contenidos: [
           {
             id: "s2_p3_c1",
-            titulo: "Don't / Doesn't y preguntas con Do / Does",
-            resumenCorto: "Uso de auxiliares en negativo e interrogativo manteniendo el verbo base.",
+            titulo: "Simple Present — Do / Don't & Does / Doesn't",
+            resumenCorto: "Auxiliary particles in negatives and questions keeping the main verb in base form.",
             subcontenidos: [
-              "Negativos: don't (I/you/we/they) y doesn't (he/she/it)",
-              "Preguntas: Do + sujeto + verbo base? / Does + sujeto + verbo base?",
-              "Regla de oro: al usar 'does' o 'doesn't', el verbo NO lleva '-s'"
+              "Negative particles: don't / doesn't + base verb",
+              "Question particles: Do / Does + subject + base verb + ?",
+              "Base verb rule after does / doesn't"
             ],
             explicacion:
-              "Para negar o preguntar en Presente Simple usamos los auxiliares 'do' y 'does':\n\n" +
-              "• Con 'I', 'you', 'we', 'they': negativo 'don't' + verbo base; pregunta 'Do + sujeto + verbo base?'.\n" +
-              "• Con 'he', 'she', 'it': negativo 'doesn't' + verbo base; pregunta 'Does + sujeto + verbo base?'.\n" +
-              "• Importante: cuando ya aparece 'does' o 'doesn't', la '-s' ya está en el auxiliar, así que el verbo principal va en forma base ('She doesn't eat meat', nunca 'doesn't eats').",
+              "En Presente Simple usamos 'do / don't' con 'I, you, we, they' y 'does / doesn't' con 'he, she, it'.\n\n" +
+              "• Cuando aparece 'does' o 'doesn't', el verbo principal NO lleva '-s' porque el auxiliar ya marca la tercera persona.",
+            tablas: [
+              {
+                titulo: "Do / Does Structure",
+                encabezados: ["Subject Group", "Negative", "Question", "Short Answer"],
+                filas: [
+                  ["I / You / We / They", "don't + base verb", "Do + subj + base verb?", "Yes, I do. / No, I don't."],
+                  ["He / She / It", "doesn't + base verb", "Does + subj + base verb?", "Yes, she does. / No, she doesn't."]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I don't drink coffee at night.", es: "No tomo café por la noche." },
               { en: "He doesn't like spicy food.", es: "A él no le gusta la comida picante." },
@@ -200,42 +211,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Completa: 'She ___ play the guitar.'",
+                pregunta: "She ___ play the guitar.",
                 opciones: ["don't", "doesn't", "isn't"],
                 correcta: 1,
-                porqueError: "Con 'She' en presente simple negativo se utiliza 'doesn't' + verbo base."
+                porqueError: "Con 'She' en presente simple negativo se usa 'doesn't' + verbo base."
               },
               {
-                pregunta: "¿Cuál oración negativa está escrita correctamente?",
+                pregunta: "Choose the correct negative sentence:",
                 opciones: ["He doesn't works here.", "He doesn't work here.", "He don't work here."],
                 correcta: 1,
-                porqueError: "Después de 'doesn't', el verbo principal va en forma base ('work'), sin '-s'."
+                porqueError: "Después de 'doesn't' el verbo va en forma base ('work'), sin '-s'."
               },
               {
-                pregunta: "Completa la pregunta: '___ they study on Saturdays?'",
+                pregunta: "___ they study on Saturdays?",
                 opciones: ["Does", "Do", "Are"],
                 correcta: 1,
-                porqueError: "Con el pronombre plural 'they' y el verbo 'study' se usa el auxiliar 'Do'."
+                porqueError: "Con el sujeto plural 'they' y el verbo 'study' se usa 'Do'."
               },
               {
-                pregunta: "¿Cuál es la respuesta corta negativa correcta para 'Does he cook?'?",
+                pregunta: "Negative short answer to 'Does he cook?':",
                 opciones: ["No, he don't.", "No, he doesn't.", "No, he isn't."],
                 correcta: 1,
-                porqueError: "Las preguntas iniciadas con 'Does he...' se responden en negativo con 'No, he doesn't.'."
+                porqueError: "Las preguntas con 'Does he...' se responden en negativo con 'No, he doesn't.'."
               },
               {
-                pregunta: "Completa: 'We ___ go to school on Sundays.'",
+                pregunta: "We ___ go to school on Sundays.",
                 opciones: ["doesn't", "aren't", "don't"],
                 correcta: 2,
                 porqueError: "Con 'We' en presente simple negativo se usa 'don't'."
               }
-            ], "Presente simple negativo/preguntas"),
+            ]),
             resumenUnidad:
-              "Aprendiste a negar con 'don't / doesn't', formular preguntas con 'do / does' y mantener el verbo principal en su forma base.",
+              "You formed negatives with don't/doesn't, asked questions with do/does, and kept main verbs in base form.",
             puntosClave: [
-              "Usa 'don't / Do' con I, you, we, they.",
-              "Usa 'doesn't / Does' con he, she, it.",
-              "Nunca pongas '-s' al verbo principal cuando uses 'does' o 'doesn't'."
+              "Use don't / Do with I, you, we, they.",
+              "Use doesn't / Does with he, she, it.",
+              "Keep the main verb without -s after does or doesn't."
             ]
           }
         ]
@@ -249,19 +260,27 @@
         contenidos: [
           {
             id: "s2_p4_c1",
-            titulo: "Adverbios de frecuencia y su posición en la oración",
-            resumenCorto: "Escala de frecuencia y ubicación antes del verbo principal o después de To Be.",
+            titulo: "Adverbs of Frequency & Word Order",
+            resumenCorto: "Frequency scale and placement before main verbs or after To Be.",
             subcontenidos: [
-              "Escala: always (100%), usually, often, sometimes, rarely/seldom, never (0%)",
-              "Posición: antes de verbos normales (I always study) y después de To Be (I am never late)",
-              "Evitar doble negación con 'never'"
+              "Scale: always, usually, often, sometimes, rarely, never",
+              "Position: before main verbs vs. after am/is/are",
+              "Avoiding double negation with never"
             ],
             explicacion:
-              "Los adverbios de frecuencia indican qué tan seguido ocurre una acción:\n\n" +
-              "• Orden aproximado: always (siempre) > usually (usualmente) > often (a menudo) > sometimes (a veces) > rarely (rara vez) > never (nunca).\n" +
-              "• Van ANTES del verbo principal ('She usually arrives early').\n" +
-              "• Van DESPUÉS del verbo 'to be' ('He is always helpful').\n" +
-              "• 'Never' ya tiene sentido negativo; no uses 'don't' junto con 'never' ('I never eat fish', no 'I don't never').",
+              "Los adverbios de frecuencia indican qué tan seguido ocurre una acción.\n\n" +
+              "• Van antes de los verbos principales ('I always study') y después del verbo 'to be' ('She is never late').\n" +
+              "• 'Never' ya es negativo; no se acompaña de 'don't' o 'doesn't'.",
+            tablas: [
+              {
+                titulo: "Adverb Placement",
+                encabezados: ["Verb Type", "Position", "Example"],
+                filas: [
+                  ["Main verb", "Before the verb", "I usually walk to school."],
+                  ["Verb To Be", "After am / is / are", "He is always on time."]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I always check my messages before class.", es: "Siempre reviso mis mensajes antes de clase." },
               { en: "She is never late for her morning sessions.", es: "Ella nunca llega tarde a sus sesiones de la mañana." },
@@ -270,42 +289,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Dónde se ubica correctamente el adverbio de frecuencia con un verbo normal?",
+                pregunta: "Correct word order with a main verb:",
                 opciones: ["I always drink water.", "I drink always water.", "Always I drink water."],
                 correcta: 0,
-                porqueError: "Con verbos principales como 'drink', el adverbio de frecuencia va antes del verbo ('I always drink')."
+                porqueError: "Ante un verbo principal como 'drink', el adverbio va antes ('I always drink')."
               },
               {
-                pregunta: "¿Cuál oración con el verbo 'to be' tiene el orden correcto?",
+                pregunta: "Correct word order with To Be:",
                 opciones: ["She always is tired.", "She is always tired.", "Is she always tired."],
                 correcta: 1,
-                porqueError: "Con el verbo 'to be' ('is'), el adverbio de frecuencia va después del verbo ('is always')."
+                porqueError: "Con el verbo 'to be' ('is'), el adverbio va después ('is always')."
               },
               {
-                pregunta: "¿Cuál oración evita correctamente la doble negación?",
+                pregunta: "Correct sentence without double negation:",
                 opciones: ["I don't never eat meat.", "I never eat meat.", "I don't never not eat meat."],
                 correcta: 1,
                 porqueError: "'Never' ya expresa negación por sí solo; no se combina con 'don't'."
               },
               {
-                pregunta: "¿Qué adverbio indica una frecuencia cercana al 0%?",
+                pregunta: "Adverb closest to 0% frequency:",
                 opciones: ["always", "usually", "never"],
                 correcta: 2,
                 porqueError: "'Never' significa 'nunca' (0%); 'always' es 'siempre' (100%)."
               },
               {
-                pregunta: "Completa: 'They ___ go to the cinema on weekends.'",
+                pregunta: "They ___ go to the cinema on weekends.",
                 opciones: ["sometimes", "are sometimes", "sometimes are"],
                 correcta: 0,
-                porqueError: "Ante el verbo de acción 'go', 'sometimes' se coloca directamente antes ('They sometimes go')."
+                porqueError: "Antes del verbo de acción 'go' va 'sometimes' ('They sometimes go')."
               }
-            ], "Adverbios de frecuencia"),
+            ]),
             resumenUnidad:
-              "Aprendiste a graduar la frecuencia de tus hábitos y a colocar correctamente los adverbios según el tipo de verbo.",
+              "You used frequency adverbs accurately before main verbs and after the verb To Be.",
             puntosClave: [
-              "Antes del verbo principal ('always study'), después de To Be ('am always').",
-              "No combines 'don't/doesn't' con 'never'.",
-              "Conoce la escala: always, usually, often, sometimes, rarely, never."
+              "Before main verbs, after To Be.",
+              "Do not combine don't/doesn't with never.",
+              "Know the order from always to never."
             ]
           }
         ]
@@ -319,18 +338,27 @@
         contenidos: [
           {
             id: "s2_p5_c1",
-            titulo: "Like / Love / Hate / Prefer y verbo modal Can",
-            resumenCorto: "Verbos de preferencia con sustantivos o -ing/infinitivo y 'can / can't' para habilidad.",
+            titulo: "Like / Love / Prefer & Modal Can",
+            resumenCorto: "Preference verbs and modal 'can / can't' for ability and possibility.",
             subcontenidos: [
-              "Gustos y preferencias: like, love, enjoy, prefer, don't like, hate",
-              "Habilidad y posibilidad: can (poder/saber) / can't (no poder/no saber)",
-              "Verbo base sin 'to' después de 'can': 'I can swim', no 'I can to swim'"
+              "Preferences: like, love, enjoy, prefer, don't like, hate",
+              "Ability: can / can't + base verb (without 'to')",
+              "Questions: Can + subject + base verb + ?"
             ],
             explicacion:
-              "Para hablar de tus cosas favoritas y de tus habilidades en inglés:\n\n" +
-              "• Con 'like', 'love' o 'prefer' puedes mencionar un sustantivo ('I love music') o una acción ('I like reading / to read').\n" +
-              "• El verbo modal 'can' expresa habilidad o posibilidad y NO cambia con tercera persona ('He can play', nunca 'He cans').\n" +
-              "• Después de 'can' o 'can't' el verbo siguiente va en forma base SIN 'to' ('She can speak English').",
+              "Para expresar gustos usamos verbos como 'like', 'love', 'prefer' o 'hate'; para expresar habilidad o posibilidad usamos 'can / can't'.\n\n" +
+              "• 'Can' no cambia en tercera persona y va seguido de verbo base sin 'to' ('He can play', nunca 'He can to play').",
+            tablas: [
+              {
+                titulo: "Can / Can't Patterns",
+                encabezados: ["Form", "Pattern", "Example"],
+                filas: [
+                  ["Affirmative", "Subject + can + base verb", "She can swim well."],
+                  ["Negative", "Subject + can't + base verb", "I can't drive yet."],
+                  ["Question", "Can + Subject + base verb + ?", "Can you play chess?"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "I love listening to rock and pop music.", es: "Me encanta escuchar música rock y pop." },
               { en: "My favorite hobby is drawing digital art.", es: "Mi pasatiempo favorito es dibujar arte digital." },
@@ -339,42 +367,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Cuál oración con 'can' está escrita correctamente?",
+                pregunta: "Choose the correct sentence with 'can':",
                 opciones: ["She can to sing well.", "She can sings well.", "She can sing well."],
                 correcta: 2,
-                porqueError: "Después de 'can' el verbo va en forma base sin 'to' y sin '-s' ('can sing')."
+                porqueError: "Después de 'can' el verbo va en forma base sin 'to' y sin '-s'."
               },
               {
-                pregunta: "Completa: 'I ___ chocolate, it is my favorite sweet.'",
+                pregunta: "I ___ chocolate; it is my favorite sweet.",
                 opciones: ["hate", "love", "can't"],
                 correcta: 1,
-                porqueError: "Si es tu dulce favorito, el verbo adecuado es 'love' (amar/encantar)."
+                porqueError: "Si es tu dulce favorito, el verbo adecuado es 'love'."
               },
               {
-                pregunta: "¿Cómo se forma la pregunta de habilidad con 'can'?",
+                pregunta: "Ability question with 'can':",
                 opciones: ["Do you can swim?", "Can you swim?", "You can swim?"],
                 correcta: 1,
                 porqueError: "Con 'can' se pregunta invirtiendo el orden ('Can you...?'), sin usar 'do'."
               },
               {
-                pregunta: "¿Cuál es la forma negativa contraída de 'cannot'?",
+                pregunta: "Contraction of 'cannot':",
                 opciones: ["can't", "cann't", "don't can"],
                 correcta: 0,
                 porqueError: "La contracción estándar de 'cannot' es 'can't'."
               },
               {
-                pregunta: "Completa: 'My friends ___ playing basketball.'",
+                pregunta: "My friends ___ playing basketball.",
                 opciones: ["likes", "like", "can to like"],
                 correcta: 1,
-                porqueError: "'My friends' es plural, por lo que lleva 'like' sin '-s'."
+                porqueError: "'My friends' es plural y lleva 'like' sin '-s'."
               }
-            ], "Gustos y Can"),
+            ]),
             resumenUnidad:
-              "Expresaste tus gustos y pasatiempos favoritos y utilizaste 'can / can't' para hablar de habilidades y posibilidades.",
+              "You expressed likes and preferences and used can / can't to talk about abilities.",
             puntosClave: [
-              "'Can' no cambia en tercera persona y no lleva 'to' antes del verbo siguiente.",
-              "Pregunta con 'Can + sujeto + verbo base?'.",
-              "Usa 'like / love / enjoy / prefer' para gustos y cosas favoritas."
+              "Can does not change with third person and takes no 'to' before the verb.",
+              "Ask questions with Can + subject + base verb.",
+              "Use like, love, enjoy, and prefer for favorites."
             ]
           }
         ]
@@ -388,18 +416,28 @@
         contenidos: [
           {
             id: "s2_p6_c1",
-            titulo: "Contables vs. incontables y uso de some, any, much, many",
-            resumenCorto: "Diferencia entre unidades contables y masas/líquidos/conceptos incontables.",
+            titulo: "Countable vs. Uncountable Nouns & Quantifiers",
+            resumenCorto: "Countable units vs. uncountable substances/concepts with some, any, much, and many.",
             subcontenidos: [
-              "Contables (tienen singular y plural): apples, tacos, books",
-              "Incontables (no tienen plural ni 'a/an'): water, milk, rice, money, homework",
-              "Some (afirmativo/ofrecimientos), any (negativos/preguntas), many (contables) y much (incontables)"
+              "Countable nouns: apples, tacos, books (singular & plural)",
+              "Uncountable nouns: water, milk, rice, money, homework",
+              "Some (affirmative), any (negatives/questions), many (countable), much (uncountable)"
             ],
             explicacion:
-              "En inglés es clave distinguir si un sustantivo se puede contar por unidades sueltas o no:\n\n" +
-              "• Contables: tienen forma plural ('two apples'). Se usa 'many' en preguntas/negativos ('How many apples?').\n" +
-              "• Incontables: se tratan como singular y no llevan 'a/an' ni '-s' al final ('water', 'time', 'homework'). Se usa 'much' en preguntas/negativos ('How much water?').\n" +
-              "• 'Some' suele usarse en oraciones afirmativas ('I have some snacks') y 'any' en negativas o preguntas ('I don't have any money' / 'Do you have any questions?').",
+              "Distingue entre sustantivos contables (se cuentan por unidades y tienen plural) e incontables (no tienen plural con '-s' ni 'a/an').\n\n" +
+              "• 'Many' se usa con contables plurales y 'much' con incontables.\n" +
+              "• 'Some' suele ir en afirmativas; 'any' suele ir en negativas y preguntas.",
+            tablas: [
+              {
+                titulo: "Countable vs. Uncountable Guide",
+                encabezados: ["Feature", "Countable", "Uncountable"],
+                filas: [
+                  ["Examples", "apples, books, chairs", "water, milk, homework, time"],
+                  ["How many / How much", "How many apples?", "How much water?"],
+                  ["Affirmative / Negative", "some apples / not any apples", "some water / not any water"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "There are some apples and bananas in the basket.", es: "Hay algunas manzanas y plátanos en la canasta." },
               { en: "We don't have any milk left in the fridge.", es: "No nos queda nada de leche en el refrigerador." },
@@ -408,42 +446,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Cuál palabra es un sustantivo incontable en inglés?",
+                pregunta: "Which word is an uncountable noun?",
                 opciones: ["apple", "water", "pencil"],
                 correcta: 1,
-                porqueError: "'Water' (agua) es incontable; 'apple' y 'pencil' se cuentan por unidades."
+                porqueError: "'Water' es incontable; 'apple' y 'pencil' se cuentan por unidades."
               },
               {
-                pregunta: "Completa la pregunta para un sustantivo plural contable: 'How ___ books are there?'",
+                pregunta: "How ___ books are there?",
                 opciones: ["much", "many", "some"],
                 correcta: 1,
-                porqueError: "'Books' es plural contable, por lo que se pregunta con 'How many'."
+                porqueError: "'Books' es plural contable, por lo que corresponde 'How many'."
               },
               {
-                pregunta: "Completa la oración negativa: 'I don't have ___ homework today.'",
+                pregunta: "I don't have ___ homework today.",
                 opciones: ["some", "any", "a"],
                 correcta: 1,
-                porqueError: "En oraciones negativas se utiliza 'any' (y 'homework' es incontable, no lleva 'a')."
+                porqueError: "En oraciones negativas se usa 'any' ('homework' es incontable y no lleva 'a')."
               },
               {
-                pregunta: "Completa la oración afirmativa: 'She bought ___ oranges at the market.'",
+                pregunta: "She bought ___ oranges at the market.",
                 opciones: ["any", "much", "some"],
                 correcta: 2,
-                porqueError: "En oraciones afirmativas con plurales o incontables se usa 'some'."
+                porqueError: "En oraciones afirmativas con plurales se usa 'some'."
               },
               {
-                pregunta: "Completa: 'How ___ time do we have for the activity?'",
+                pregunta: "How ___ time do we have for the activity?",
                 opciones: ["many", "much", "few"],
                 correcta: 1,
-                porqueError: "'Time' (tiempo en general) es incontable, por lo que se usa 'How much'."
+                porqueError: "'Time' es incontable y lleva 'How much'."
               }
-            ], "Contables e incontables"),
+            ]),
             resumenUnidad:
-              "Diferenciaste sustantivos contables e incontables y aplicaste 'some', 'any', 'many' y 'much' según el contexto.",
+              "You distinguished countable and uncountable nouns and applied some, any, many, and much.",
             puntosClave: [
-              "Contables plurales -> 'many'; incontables -> 'much'.",
-              "'Some' en oraciones afirmativas; 'any' en negativas y la mayoría de preguntas.",
-              "Sustantivos incontables como 'water', 'milk' o 'homework' no llevan plural con '-s'."
+              "Many for countable plurals; much for uncountables.",
+              "Some in affirmative statements; any in negatives and questions.",
+              "Uncountable nouns like water, milk, and homework do not take plural -s."
             ]
           }
         ]
@@ -457,18 +495,29 @@
         contenidos: [
           {
             id: "s2_p7_c1",
-            titulo: "Palabras interrogativas Wh- y estructura de preguntas",
-            resumenCorto: "Significado de cada Wh- word y orden Wh- + auxiliar/To Be + sujeto.",
+            titulo: "Wh- Question Words & Word Order",
+            resumenCorto: "Meanings of Who, What, Where, When, Why, and How with auxiliary/To Be inversion.",
             subcontenidos: [
-              "Who (quién), What (qué/cuál), Where (dónde), When (cuándo)",
-              "Why (por qué -> respuesta con 'because'), How (cómo / qué tal)",
-              "Orden correcto: Wh- word + do/does/am/is/are + sujeto + verbo"
+              "Who (person), What (thing/choice), Where (place), When (time)",
+              "Why (reason -> because), How (manner / degree)",
+              "Word order: Wh- + do/does/am/is/are + subject + verb"
             ],
             explicacion:
-              "Las preguntas con 'Wh-' piden información específica y no se responden solo con 'sí' o 'no':\n\n" +
-              "• 'Who' = quién(es) | 'What' = qué / cuál | 'Where' = dónde | 'When' = cuándo.\n" +
-              "• 'Why' = por qué (se suele responder con 'because' = porque) | 'How' = cómo.\n" +
-              "• Estructura: coloca la palabra 'Wh-' al principio, seguida del auxiliar ('do/does') o verbo 'to be' ('am/is/are') y el sujeto ('Where do you live?').",
+              "Las preguntas con 'Wh-' solicitan información concreta y van al inicio de la oración.\n\n" +
+              "• Mantén el orden 'Wh- word + auxiliar o verbo To Be + sujeto + verbo base'.",
+            tablas: [
+              {
+                titulo: "Wh- Question Words",
+                encabezados: ["Wh- Word", "Asks About", "Example"],
+                filas: [
+                  ["Who", "Person", "Who is your partner?"],
+                  ["What", "Thing / idea", "What do you like?"],
+                  ["Where", "Place", "Where do you study?"],
+                  ["When", "Time / date", "When is the quiz?"],
+                  ["Why / How", "Reason / manner", "Why do you practice? / How do you say this?"]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "Where do you live? — I live in Mexico City.", es: "¿Dónde vives? — Vivo en la Ciudad de México." },
               { en: "When is your favorite holiday? — It is in November.", es: "¿Cuándo es tu festividad favorita? — Es en noviembre." },
@@ -477,42 +526,42 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "¿Qué palabra interrogativa preguntas para saber un LUGAR?",
+                pregunta: "Question word for a PLACE:",
                 opciones: ["When", "Where", "Who"],
                 correcta: 1,
                 porqueError: "'Where' pregunta por lugar ('dónde'); 'When' es tiempo y 'Who' es persona."
               },
               {
-                pregunta: "¿Qué palabra interrogativa preguntas para saber un MOTIVO o RAZÓN?",
+                pregunta: "Question word for a REASON:",
                 opciones: ["Why", "What", "How"],
                 correcta: 0,
-                porqueError: "'Why' pregunta por causa o motivo ('por qué')."
+                porqueError: "'Why' pregunta por motivo o causa ('por qué')."
               },
               {
-                pregunta: "Elige la pregunta bien estructurada:",
+                pregunta: "Choose the well-formed question:",
                 opciones: ["What time does the movie start?", "What time starts the movie?", "What time do the movie starts?"],
                 correcta: 0,
-                porqueError: "Se usa el auxiliar 'does' (por ser 'the movie', singular) y el verbo base 'start'."
+                porqueError: "Usa el auxiliar 'does' con 'the movie' (singular) y el verbo base 'start'."
               },
               {
-                pregunta: "¿Qué pregunta corresponde a una PERSONA?",
+                pregunta: "Question for a PERSON:",
                 opciones: ["Where is she?", "Who is she?", "When is she?"],
                 correcta: 1,
-                porqueError: "'Who' significa 'quién' y se usa para identificar personas."
+                porqueError: "'Who' pregunta por personas ('quién')."
               },
               {
-                pregunta: "Completa: '___ do you go to the gym? — Twice a week.'",
+                pregunta: "___ do you go to the gym? — Twice a week.",
                 opciones: ["How often", "Who", "Where"],
                 correcta: 0,
                 porqueError: "'Twice a week' indica frecuencia, por lo que corresponde 'How often'."
               }
-            ], "Preguntas Wh-"),
+            ]),
             resumenUnidad:
-              "Formulaste preguntas abiertas con 'Who', 'What', 'Where', 'When', 'Why' y 'How' manteniendo el orden interrogativo.",
+              "You formed Wh- questions with Who, What, Where, When, Why, and How using proper word order.",
             puntosClave: [
-              "'Where' = lugar; 'When' = tiempo; 'Who' = persona; 'Why' = razón.",
-              "Mantén la palabra 'Wh-' al inicio seguida del auxiliar o verbo To Be.",
-              "Responde a 'Why' explicando la causa (a menudo con 'because')."
+              "Where = place; When = time; Who = person; Why = reason.",
+              "Place Wh- first, followed by auxiliary or To Be.",
+              "Answer Why questions with a reason (often with because)."
             ]
           }
         ]
@@ -526,18 +575,27 @@
         contenidos: [
           {
             id: "s2_p8_c1",
-            titulo: "Descripción integral de favoritos, entorno y hábitos",
-            resumenCorto: "Redacción y expresión oral combinando los contenidos del Semestre 2.",
+            titulo: "Favorite Things & Daily Routine Integration",
+            resumenCorto: "Combining spaces, simple present routines, frequency, likes, and can in one profile.",
             subcontenidos: [
-              "Entorno y existencia con there is / there are y preposiciones",
-              "Hábitos y frecuencia con presente simple y adverbios",
-              "Cosas favoritas, gustos y habilidades con like / love / can"
+              "Spaces & existence with there is / there are and prepositions",
+              "Routines & frequency with simple present and adverbs",
+              "Favorites & abilities with like / love and can"
             ],
             explicacion:
-              "En este cierre del Semestre 2 unes los recursos de la unidad para describir tus cosas favoritas y tu rutina:\n\n" +
-              "1. Describe tu espacio o escuela con 'there is / there are' y preposiciones.\n" +
-              "2. Explica tus rutinas y frecuencia con Presente Simple y adverbios ('always', 'sometimes').\n" +
-              "3. Destaca tus favoritos y habilidades ('My favorite subject is...', 'I love...', 'I can...').",
+              "Integra los temas del Semestre 2 para describir tus espacios, rutinas y cosas favoritas.\n\n" +
+              "• Combina 'there is/are', frecuencia, preferencias y habilidades con concordancia correcta.",
+            tablas: [
+              {
+                titulo: "Integration Summary",
+                encabezados: ["Topic", "Example Pattern"],
+                filas: [
+                  ["Spaces", "There is a desk next to the window."],
+                  ["Routines", "I usually study in the afternoon."],
+                  ["Likes & Ability", "I love music and I can play guitar."]
+                ]
+              }
+            ],
             ejemplos: [
               { en: "In my room, there is a desk next to the window and a guitar on the wall.", es: "En mi cuarto hay un escritorio junto a la ventana y una guitarra en la pared." },
               { en: "I usually study in the afternoon and I never miss my English class.", es: "Usualmente estudio por la tarde y nunca falto a mi clase de inglés." },
@@ -546,7 +604,7 @@
             ],
             ejercicios: generar20Ejercicios([
               {
-                pregunta: "Elige el párrafo que integra correctamente rutina, frecuencia y gustos:",
+                pregunta: "Choose the sentence integrating routine, frequency, and ability:",
                 opciones: [
                   "I always wake up early, I love music, and I can play the piano.",
                   "I always wakes up early, I loves music, and I can to play the piano.",
@@ -556,36 +614,36 @@
                 porqueError: "Mantiene el verbo base con 'I', coloca 'always' antes del verbo y usa 'can play' sin 'to'."
               },
               {
-                pregunta: "Completa: 'There ___ two posters on my wall and there ___ a lamp on my desk.'",
+                pregunta: "There ___ two posters on my wall and there ___ a lamp on my desk.",
                 opciones: ["are / is", "is / are", "are / are"],
                 correcta: 0,
                 porqueError: "'Two posters' es plural ('are') y 'a lamp' es singular ('is')."
               },
               {
-                pregunta: "Completa: 'My sister ___ coffee, so she always drinks tea.'",
+                pregunta: "My sister ___ coffee, so she always drinks tea.",
                 opciones: ["doesn't like", "don't like", "isn't like"],
                 correcta: 0,
-                porqueError: "'My sister' es tercera persona singular y requiere 'doesn't like'."
+                porqueError: "'My sister' es tercera persona singular y lleva 'doesn't like'."
               },
               {
-                pregunta: "Completa: 'How ___ books do you read every month?'",
+                pregunta: "How ___ books do you read every month?",
                 opciones: ["many", "much", "some"],
                 correcta: 0,
-                porqueError: "'Books' es sustantivo contable plural, por lo que corresponde 'many'."
+                porqueError: "'Books' es plural contable y lleva 'many'."
               },
               {
-                pregunta: "¿Cuál frase describe adecuadamente un pasatiempo favorito?",
+                pregunta: "Choose the natural statement about a favorite hobby:",
                 opciones: ["My favorite hobby is cooking pasta with my family.", "My favorite hobby are cook pasta.", "My favorite hobby can to cook."],
                 correcta: 0,
-                porqueError: "Usa 'is' con el sujeto singular 'My favorite hobby' y una expresión natural de actividad."
+                porqueError: "Usa 'is' con el sujeto singular 'My favorite hobby' y una estructura natural."
               }
-            ], "Favoritos y rutina integral"),
+            ]),
             resumenUnidad:
-              "Integramos existencia, ubicación, presente simple, frecuencia, gustos, habilidades y preguntas para hablar de tus cosas favoritas y tu vida diaria.",
+              "You integrated spaces, routines, frequency, likes, and abilities to describe your favorite things and daily life.",
             puntosClave: [
-              "Combina 'there is / there are' para describir espacios.",
-              "Cuida la regla de tercera persona en Presente Simple y el verbo base tras 'can' o 'doesn't'.",
-              "Usa adverbios de frecuencia para dar precisión a tus hábitos."
+              "Use there is / there are to describe spaces.",
+              "Keep third-person rules in simple present and base verbs after can or doesn't.",
+              "Use frequency adverbs for clarity."
             ]
           }
         ]
