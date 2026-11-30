@@ -1,10 +1,24 @@
-const CACHE_NAME = 'kluand-pwa-v1';
+const CACHE_NAME = 'kluand-pwa-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-'./logo-kluand.jpg',
-'./logo-dgeti.png'
+  './logo-kluand.jpg',
+  './logo-dgeti.png',
+  './ninas-kluand.jpg',
+  './semestre-1.png',
+  './semestre-2.png',
+  './semestre-3.png',
+  './semestre-4.png',
+  './semestre-5.png',
+  './verbs.png',
+  './verbs.js',
+  './motor-semestre.js',
+  './semestre1.js',
+  './semestre2.js',
+  './semestre3.js',
+  './semestre4.js',
+  './semestre5.js'
 ];
 
 self.addEventListener('install', (event) => {
