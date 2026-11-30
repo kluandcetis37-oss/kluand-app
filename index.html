@@ -58,23 +58,25 @@
       position: fixed;
       top: max(12px, env(safe-area-inset-top));
       right: max(12px, env(safe-area-inset-right));
-      width: 58px;
-      height: 58px;
+      width: 64px;
+      height: 64px;
       object-fit: cover;
-      object-position: center 76%;
+      object-position: center 74%;
       transform: scale(1.25);
       border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #f472b6;
       z-index: 60;
       pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.22));
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
 
     @media (max-width: 520px) {
       .girls-float-badge {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
         top: auto;
-        bottom: calc(74px + env(safe-area-inset-bottom));
+        bottom: calc(82px + env(safe-area-inset-bottom));
       }
     }
 
@@ -584,7 +586,7 @@
 </head>
 <body>
   <div id="ptr" class="ptr-indicator">Actualizando vista local...</div>
-  <img class="girls-float-badge" src="./ninas-kluand.jpg" alt="Kluand" onerror="this.style.display='none'" />
+  <img class="girls-float-badge" src="./ninas-kluand.jpg" alt="Kluand" />
   <div id="app" class="app-shell"></div>
   <nav id="bottomNav" class="bottom-nav" style="display:none;"></nav>
 
